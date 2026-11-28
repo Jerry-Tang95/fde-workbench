@@ -10,6 +10,8 @@
 
 ## GitHub Pages
 
+在线地址：<https://jerry-tang95.github.io/fde-workbench/>
+
 仓库已配置 GitHub Actions：推送到 `main` 后，会自动把 `01_产品/FDE工作台.html` 发布为 GitHub Pages 首页。
 
 > ⚠️ GitHub Pages 只托管静态网页，不提供数据库。网页里新增/修改的记录只保存在当前浏览器，不会同步到 GitHub 或其他设备。
