@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广州广大整形医院 · FDE 工作台</title>
+<style>
+:root{
+  --bg:#f3f6f8; --card:#ffffff; --ink:#1c2531; --ink2:#5d6b7a; --ink3:#8a97a5;
+  --line:#e2e8ee; --line2:#eef2f6; --brand:#1b6f7a; --brand2:#155761; --brandL:#e7f3f4;
+  --ok:#0f9d58; --okL:#e6f6ec; --warn:#d98314; --warnL:#fdf3e3; --bad:#cf3b47; --badL:#fdecee;
+  --info:#2b6cb0; --infoL:#eaf2fb; --mute:#6b7785; --muteL:#f0f3f6;
+  --s1:#7c8ea3; --s2:#2b6cb0; --s3:#6b46c1; --s4:#d98314; --s5:#0f9d58;
+  --shadow:0 1px 2px rgba(20,32,48,.05),0 6px 18px rgba(20,32,48,.05);
+  --sidew:216px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.hidden{display:none!important}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ---------- 侧栏导航 ---------- */
+.side{width:var(--sidew);flex:0 0 var(--sidew);background:#fff;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:30;transition:margin-left .18s ease}
+.app.side-hidden .side{margin-left:calc(-1 * var(--sidew))}
+.backdrop{position:fixed;inset:0;background:rgba(15,25,40,.42);z-index:25;display:none}
+.backdrop.on{display:block}
+.brand{padding:16px 16px 12px;border-bottom:1px solid var(--line2)}
+.brand b{font-size:15px;letter-spacing:.2px;display:block}
+.brand span{font-size:11px;color:var(--ink3)}
+.nav{flex:1;overflow-y:auto;padding:8px 0 20px}
+.nav-sec{padding:12px 16px 4px;font-size:10.5px;color:var(--ink3);letter-spacing:.6px}
+.nav-i{display:flex;align-items:center;gap:9px;padding:7px 16px;cursor:pointer;font-size:13px;
+  color:var(--ink2);border-left:3px solid transparent}
+.nav-i:hover{background:var(--line2);color:var(--ink)}
+.nav-i.on{background:var(--brandL);color:var(--brand);border-left-color:var(--brand);font-weight:650}
+.nav-i .ic{width:16px;text-align:center;font-size:12px;opacity:.85}
+.nav-i .bdg{margin-left:auto;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;
+  padding:0 6px;line-height:16px;min-width:16px;text-align:center}
+.nav-i .bdg.q{background:var(--warn)}
+.side-f{padding:10px 14px;border-top:1px solid var(--line2);font-size:10.5px;color:var(--ink3)}
+
+/* ---------- 主区 ---------- */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:56px;flex:0 0 56px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:0 16px}
+.top .tt{font-size:15px;font-weight:650;white-space:nowrap}
+.top .ts{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.search{position:relative}
+.search input{width:230px;padding:7px 10px 7px 28px;border:1px solid var(--line);border-radius:8px;
+  font:inherit;font-size:12.5px;background:#fbfcfd}
+.search i{position:absolute;left:9px;top:6px;font-style:normal;color:var(--ink3);font-size:12px}
+.menu-btn{display:inline-flex}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 20px 80px;scroll-behavior:smooth}
+
+/* ---------- 通用组件 ---------- */
+.row{display:flex;align-items:center;gap:8px}
+.row.wrap{flex-wrap:wrap}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mt8{margin-top:8px}
+.mt12{margin-top:12px}.mt16{margin-top:16px}
+.small{font-size:12px}.tiny{font-size:11px}.muted{color:var(--ink2)}.mut3{color:var(--ink3)}
+.b{font-weight:650}.nowrap{white-space:nowrap}
+.sec-t{font-size:13px;font-weight:650;margin:0 0 10px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.card-h{padding:11px 14px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-t{font-size:13.5px;font-weight:650}
+.card-s{font-size:11px;color:var(--ink3)}
+.card-b{padding:13px 14px}
+.card-b.p0{padding:0;overflow:hidden}
+
+.btn{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:.12s}
+.btn:hover{background:var(--line2);border-color:#d3dbe3}
+.btn.sm{padding:4px 9px;font-size:11.5px;border-radius:7px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand2)}
+.btn.dgr{color:var(--bad);border-color:#f0c8cc}
+.btn.dgr:hover{background:var(--badL)}
+.btn.gh{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.gh:hover{background:var(--line2)}
+
+.pill{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:20px;font-size:11px;
+  border:1px solid var(--line);background:var(--muteL);color:var(--ink2);white-space:nowrap}
+.pill.ok{background:var(--okL);border-color:#bfe6cd;color:#0a7a44}
+.pill.warn{background:var(--warnL);border-color:#f2ddb8;color:#a3610b}
+.pill.bad{background:var(--badL);border-color:#f3c6cb;color:#a92c37}
+.pill.info{background:var(--infoL);border-color:#c6ddf5;color:#215a94}
+.pill.brand{background:var(--brandL);border-color:#bfdde0;color:var(--brand)}
+.pill.s1{background:#eef1f5;border-color:#dbe2ea;color:#5a6a7d}
+.pill.s2{background:#eaf2fb;border-color:#c6ddf5;color:#215a94}
+.pill.s3{background:#f1ecfb;border-color:#d9cef5;color:#5a3aa8}
+.pill.s4{background:var(--warnL);border-color:#f2ddb8;color:#a3610b}
+.pill.s5{background:var(--okL);border-color:#bfe6cd;color:#0a7a44}
+
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.kpi .n{font-size:23px;font-weight:700;line-height:1.15;letter-spacing:-.5px}
+.kpi .l{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.kpi .s{font-size:11px;color:var(--ink2);margin-top:5px}
+
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{text-align:left;padding:9px 11px;background:#fafcfd;border-bottom:1px solid var(--line);
+  font-weight:650;color:var(--ink2);font-size:11.5px;white-space:nowrap}
+table.t td{padding:9px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.t tr:hover td{background:#fbfdfe}
+table.t tr.clk{cursor:pointer}
+.tw{overflow-x:auto}
+.t-empty{padding:34px 16px;text-align:center;color:var(--ink3);font-size:12.5px}
+
+.fld{margin-bottom:11px}
+.flb{display:block;font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+.flb b{color:var(--bad)}
+.inp,.sel,.ta{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;
+  font-size:12.5px;background:#fff;color:var(--ink)}
+.inp:focus,.sel:focus,.ta:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brandL)}
+.ta{min-height:74px;resize:vertical;line-height:1.6}
+.hint{font-size:11px;color:var(--ink3);margin-top:3px}
+
+.note{border:1px solid var(--line);border-left:3px solid var(--brand);background:#fbfdfd;border-radius:8px;
+  padding:10px 12px;font-size:12px;color:var(--ink2);line-height:1.75}
+.note.warn{border-left-color:var(--warn);background:var(--warnL);color:#8a540a}
+.note.bad{border-left-color:var(--bad);background:var(--badL);color:#9c2b35}
+.note.ok{border-left-color:var(--ok);background:var(--okL);color:#0a7a44}
+
+.hello{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#ffffff,#f4fafb);
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.hello-t{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.hello-s{font-size:12px;color:var(--ink3);margin-top:2px}
+
+/* 阶段流程 */
+.flow{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.flow-i{flex:1;min-width:82px;text-align:center;padding:9px 4px;border:1px solid var(--line);border-radius:8px;
+  font-size:11px;color:var(--ink3);background:#fff}
+.flow-i b{display:block;font-size:11.5px;color:inherit}
+.flow-i.done{background:var(--brandL);border-color:#bfdde0;color:var(--brand)}
+.flow-i.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.flow-i.on b{color:#fff}
+
+/* 时间线 */
+.tl{position:relative;padding-left:20px}
+.tl::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-i{position:relative;padding:0 0 14px}
+.tl-i::before{content:"";position:absolute;left:-19px;top:5px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2px solid var(--brand)}
+.tl-i.t-调研::before{border-color:var(--info)}
+.tl-i.t-需求::before{border-color:#6b46c1}
+.tl-i.t-进展::before{border-color:var(--brand)}
+.tl-i.t-问题::before{border-color:var(--bad)}
+.tl-i.t-决策::before{border-color:#6b46c1}
+.tl-i.t-评审::before{border-color:var(--warn)}
+.tl-i.t-交付::before{border-color:var(--ok)}
+.tl-i.t-培训::before{border-color:var(--ok)}
+.tl-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tl-d{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.tl-c{font-size:12.5px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.tl-q{font-size:12px;border-left:3px solid var(--brandL);background:#fafcfd;padding:6px 10px;margin-top:6px;
+  color:var(--ink2);border-radius:0 6px 6px 0;white-space:pre-wrap}
+.tl-n{font-size:11.5px;color:var(--warn);margin-top:5px}
+
+/* 弹窗 / 提示 */
+.mask{position:fixed;inset:0;background:rgba(18,26,36,.44);display:none;align-items:flex-start;
+  justify-content:center;z-index:100;padding:40px 16px;overflow-y:auto}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:560px;box-shadow:0 24px 60px rgba(15,25,40,.3)}
+.modal.wide{max-width:820px}
+.modal-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.modal-t{font-size:14px;font-weight:650}
+.modal-x{margin-left:auto;cursor:pointer;color:var(--ink3);font-size:20px;line-height:1;padding:0 4px}
+.modal-x:hover{color:var(--ink)}
+.modal-b{padding:16px;max-height:66vh;overflow-y:auto}
+.modal-f{padding:12px 16px;border-top:1px solid var(--line2);display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;
+  flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.tst{background:#1c2531;color:#fff;padding:9px 15px;border-radius:9px;font-size:12.5px;
+  box-shadow:0 10px 30px rgba(15,25,40,.25);animation:up .18s ease}
+.tst.ok{background:#0a7a44}.tst.bad{background:#b8303c}.tst.warn{background:#b0720f}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .no{flex:0 0 22px;height:22px;border-radius:50%;background:var(--brandL);color:var(--brand);
+  font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);
+  border-radius:20px;font-size:12px;background:#fff;cursor:pointer}
+.chip.on{background:var(--brandL);border-color:#bfdde0;color:var(--brand);font-weight:650}
+.bar{height:6px;background:var(--line2);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand)}
+
+/* 汇报报告（A4 风格文档） */
+.report{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
+  max-width:880px;margin:0 auto;padding:34px 42px 56px}
+.report .r-h1{font-size:21px;text-align:center;margin:0 0 6px;letter-spacing:.5px}
+.report .r-sub{text-align:center;color:var(--ink2);font-size:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--brand)}
+.report .r-h2{font-size:14.5px;margin:22px 0 8px;padding-left:9px;border-left:3px solid var(--brand);line-height:1.4}
+.report .r-p{font-size:12.5px;line-height:1.95;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.report table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+.report th,.report td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left;line-height:1.6}
+.report .r-kv th{width:112px;background:#f7fafb;color:var(--ink2);font-weight:600}
+.report .r-t th{background:#f2f7f8;font-weight:650}
+.report .r-sig{margin-top:26px}
+.report .r-sig th{width:96px;background:#f7fafb}
+.report .r-sig .r-sign{width:150px;color:var(--ink3)}
+
+@media (max-width:1180px){
+  :root{--sidew:196px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  :root{--sidew:250px}
+  .side{position:fixed;left:calc(-1 * var(--sidew));top:0;bottom:0}
+  .app.side-hidden .side{margin-left:0}
+  .side.on{left:0;box-shadow:0 0 40px rgba(0,0,0,.28)}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .view{padding:14px 12px 70px}
+  .top{padding:0 10px;gap:6px}
+  .top .ts{display:none}
+  .search input{width:132px}
+  .report{padding:18px 12px 36px}
+}
+@media (max-width:640px){
+  .search input{width:100px}
+  .top .tt{font-size:14px}
+  .kpi .n{font-size:20px}
+  table.t th,table.t td{padding:8px 9px}
+  .report .r-h1{font-size:18px}
+}
+@media print{
+  .side,.top,.no-print{display:none!important}
+  .view{padding:0;overflow:visible}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+  @page{size:A4;margin:14mm}
+  .report{border:none;box-shadow:none;padding:0;max-width:none;border-radius:0}
+  .report .r-h2{break-after:avoid}
+  .report tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <b>FDE 工作台</b>
+      <span>广州广大整形医院 · AI 落地记录</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-f" id="sideFoot">数据存本机浏览器 · 记得每周导出备份</div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="btn sm menu-btn" id="menuBtn" title="收起 / 展开侧栏">☰</button>
+      <div style="min-width:0">
+        <div class="tt" id="topTitle">工作台</div>
+        <div class="ts" id="topSub"></div>
+      </div>
+      <div class="sp"></div>
+      <div class="search no-print"><i>⌕</i><input id="q" placeholder="搜索项目 / 记录"></div>
+      <button class="btn pri no-print" data-act="quickFollow">＋ 记一条</button>
+      <button class="btn sm no-print" data-act="printPage" title="打印当前页">打印</button>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+<script>
+(function(){
+'use strict';
+
+/* =========================================================================
+   FDE 工作台 · 广州广大整形医院
+   单文件、零依赖、离线可用。核心只有四件事：科室 → 项目 → 记录 → 汇报。
+   ========================================================================= */
+
+const APP = 'FDE-WB', SCHEMA = 1, NS = 'fdewb';
+
+/* 医院科室：第一次打开自动预置，可在「设置」里增删改 */
+const DEPT_SEED = [
+  ['整形外科','手术类项目、术后随访'],
+  ['微整形科','注射美容、轻医美项目'],
+  ['皮肤美容科','皮肤治疗、光电项目'],
+  ['口腔科','口腔诊疗与正畸'],
+  ['护理部','护理流程、术后回访'],
+  ['客服咨询部','在线咨询、到院接待、回访'],
+  ['市场品牌部','内容、投放、活动、品牌'],
+  ['运营管理部','经营数据、流程、排班'],
+  ['信息科','系统、数据、接口'],
+  ['医务合规科','医疗质量、合规、隐私']
+];
+
+/* FDE 五步工作流：简单、可跳过，只用来标记项目走到哪一步 */
+const STAGES = {
+  S1:{name:'发现需求', desc:'和科室聊清楚：谁在做什么、哪一步最耗时、这个问题多久出现一次。', output:'需求记录 + 场景边界'},
+  S2:{name:'确认方案', desc:'把输入输出、数据来源、对接人和验收口径写清楚。', output:'一页方案'},
+  S3:{name:'搭建测试', desc:'做出能跑的最小版本，用真实样例测试，记录哪些行、哪些不行。', output:'可演示版本 + 测试记录'},
+  S4:{name:'试点运行', desc:'小范围真实使用 1–2 周，收集使用反馈和问题。', output:'试点记录 + 调整清单'},
+  S5:{name:'上线推广', desc:'固化成科室操作说明，培训到人，再复制到相似场景。', output:'操作说明 + 培训记录'}
+};
+const SIDS = ['S1','S2','S3','S4','S5'];
+const P_STATUS = ['未启动','进行中','已完成','已暂停','已终止'];
+const PRIORITY = ['P0','P1','P2'];
+const FOLLOW_TYPES = ['调研','需求','进展','问题','决策','评审','交付','培训','其他'];
+const TYPE_CLS = {'调研':'brand','需求':'info','进展':'','问题':'bad','决策':'info','评审':'warn','交付':'ok','培训':'ok','其他':''};
+
+/* =========================================================================
+   存储层：localStorage 分片，键 fdewb:c:<集合>:<id> → {id,_t,d}
+   ========================================================================= */
+let MEM = null, USE_MEM = false;
+function hasLS(){
+  try{ const k=NS+':_t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }
+  catch(e){ return false; }
+}
+function memStore(){ return { m:{}, get length(){ return Object.keys(this.m).length; },
+  key(i){ return Object.keys(this.m)[i]||null; },
+  getItem(k){ return k in this.m ? this.m[k] : null; },
+  setItem(k,v){ this.m[k]=String(v); }, removeItem(k){ delete this.m[k]; } }; }
+if(!hasLS()){ MEM = memStore(); USE_MEM = true; }
+
+function rawGet(k){ try{ return USE_MEM ? MEM.getItem(k) : localStorage.getItem(k); }catch(e){ return null; } }
+function rawSet(k,v){ try{ if(USE_MEM) MEM.setItem(k,v); else localStorage.setItem(k,v); return true; }
+  catch(e){ toast('浏览器存储写入失败（可能已满或为隐私模式），请立即导出备份','bad'); return false; } }
+function rawDel(k){ try{ if(USE_MEM) MEM.removeItem(k); else localStorage.removeItem(k); }catch(e){} }
+function rawKeys(){
+  const out=[];
+  if(USE_MEM){ for(let i=0;i<MEM.length;i++){ const k=MEM.key(i); if(k&&k.indexOf(NS+':')===0) out.push(k);} return out; }
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf(NS+':')===0) out.push(k);} }catch(e){}
+  return out;
+}
+function lsGet(k,d){ const v=rawGet(k); if(v==null) return d===undefined?null:d;
+  try{ return JSON.parse(v); }catch(e){ return d===undefined?null:d; } }
+function lsSet(k,v){ return rawSet(k, JSON.stringify(v)); }
+function lsDel(k){ rawDel(k); }
+
+const DB = {
+  key(c,id){ return NS+':c:'+c+':'+id; },
+  all(c){ const out=[]; rawKeys().forEach(k=>{ if(k.indexOf(NS+':c:'+c+':')!==0) return;
+      const w=lsGet(k,null); if(!w) return; out.push(w.d || w); }); return out; },
+  get(c,id){ const w=lsGet(DB.key(c,id),null); return w ? (w.d||w) : null; },
+  put(c,obj){
+    if(!obj.id) obj.id = uid(c);
+    obj._t = Date.now();
+    lsSet(DB.key(c,obj.id), {id:obj.id,_t:obj._t,d:obj});
+    scheduleSnap();
+    return obj;
+  },
+  patch(c,id,changes){ const cur=DB.get(c,id); if(!cur) return null; return DB.put(c, Object.assign({},cur,changes)); },
+  del(c,id){ lsDel(DB.key(c,id)); scheduleSnap(); },
+  clear(c){ rawKeys().forEach(k=>{ if(k.indexOf(NS+':c:'+c+':')===0) lsDel(k); }); },
+  count(c){ return DB.all(c).length; },
+  find(c,pred){ return DB.all(c).filter(pred); }
+};
+
+function uid(prefix){
+  const s = (prefix||'x').slice(0,3);
+  return s + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2,5);
+}
+function ymd(d){ const p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function today(){ return ymd(new Date()); }
+function addDays(ds,n){ const d=new Date((ds||today())+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d); }
+function dayDiff(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000); }
+function mondayOf(ds){ const d=new Date((ds||today())+'T00:00:00'); const w=d.getDay(); const diff=(w===0?6:w-1); d.setDate(d.getDate()-diff); return ymd(d); }
+function isPast(ds){ return !!ds && ds < today(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmtDate(ds){ return ds ? String(ds).slice(0,10) : '—'; }
+function fmtTime(ts){ if(!ts) return '—'; const d=new Date(ts);
+  const p=n=>(n<10?'0':'')+n; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function relDays(ds){ if(!ds) return ''; const n=dayDiff(today(),ds);
+  if(n===0) return '今天'; if(n===1) return '明天'; if(n===-1) return '昨天';
+  return n>0 ? n+' 天后' : Math.abs(n)+' 天前'; }
+
+const Settings = {
+  dflt(){ return {owner:'', role:'FDE', lastExport:0, sideHidden:false, seeded:0}; },
+  get(){ return Object.assign(Settings.dflt(), lsGet(NS+':settings', {}) || {}); },
+  patch(o){ const s=Object.assign(Settings.get(),o); lsSet(NS+':settings', s); return s; }
+};
+
+/* =========================================================================
+   数据读取与派生
+   ========================================================================= */
+function byId(coll,id){ return id ? DB.get(coll,id) : null; }
+function deptName(id){ const d=byId('depts',id); return d?d.name:'（未指定科室）'; }
+function projLabel(p){ return p ? (p.code?p.code+' ':'')+p.name : '（项目已删除）'; }
+function projById(id){ return byId('projects',id); }
+function depts(){ return DB.all('depts').sort((a,b)=>(a.name>b.name?1:-1)); }
+function projects(){ const w={'进行中':0,'未启动':1,'已暂停':2,'已完成':3,'已终止':4};
+  return DB.all('projects').sort((a,b)=>(w[a.status]==null?9:w[a.status])-(w[b.status]==null?9:w[b.status]) || ((a.code||'')>(b.code||'')?1:-1)); }
+function followOf(pid){ return DB.find('followups', f=>f.projectId===pid)
+  .sort((a,b)=>(b.date||'').localeCompare(a.date||'') || ((b._t||0)-(a._t||0))); }
+function allFollows(){ return DB.all('followups').sort((a,b)=>(b.date||'').localeCompare(a.date||'') || ((b._t||0)-(a._t||0))); }
+function projDerived(p){
+  const fs = followOf(p.id);
+  const openNext = fs.filter(f=>f.next && f.nextSt!=='done');
+  const lateNext = openNext.filter(f=>f.nextDue && f.nextDue < today());
+  const overdue = !!(p.planEnd && !p.actualEnd && p.planEnd < today() && p.status==='进行中');
+  return {follows:fs.length, last:fs[0]||null, open:openNext.length, late:lateNext.length, overdue};
+}
+function allTodos(){
+  const out=[];
+  DB.all('followups').forEach(f=>{
+    if(!f.next || f.nextSt==='done') return;
+    const p = projById(f.projectId);
+    out.push({f:f, p:p, due:f.nextDue||'', late:!!(f.nextDue && f.nextDue<today())});
+  });
+  return out.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+}
+
+/* =========================================================================
+   快照（3 份环形）与备份包
+   ========================================================================= */
+const COLLS = ['depts','projects','followups','reports'];
+let _snapT = null;
+function scheduleSnap(){ clearTimeout(_snapT); _snapT = setTimeout(snapshot, 1500); }
+function snapshot(){
+  try{
+    const idx = (lsGet(NS+':meta',{}) || {}).ring || 0;
+    lsSet(NS+':snap_'+idx, packAll());
+    const m = lsGet(NS+':meta',{}) || {}; m.ring = (idx+1)%3; m.lastSnap = Date.now();
+    lsSet(NS+':meta', m);
+  }catch(e){}
+}
+function packAll(){
+  const data = {};
+  COLLS.forEach(c=>{
+    const rows = DB.all(c);
+    if(rows.length) data[c] = rows.map(r=>({id:r.id,_t:r._t||0,d:r}));
+  });
+  return {app:APP, v:SCHEMA, at:Date.now(), atText:fmtTime(Date.now()), settings:Settings.get(), data:data};
+}
+function applyPack(pack, mode){
+  if(!pack || !pack.data) throw new Error('不是有效的备份文件（缺少 data）');
+  if(pack.app && pack.app!==APP) throw new Error('备份来自其它工作台：'+(pack.app||'未知'));
+  let n=0, merged=0;
+  if(mode==='replace'){ COLLS.forEach(c=>DB.clear(c)); }
+  Object.keys(pack.data).forEach(c=>{
+    if(COLLS.indexOf(c)<0) return;
+    (pack.data[c]||[]).forEach(w=>{
+      if(!w) return;
+      const obj = w.d || w;
+      if(!obj || !obj.id) return;
+      if(mode!=='replace'){
+        const cur = DB.get(c,obj.id);
+        if(cur && (cur._t||0) > (w._t||0)){ merged++; return; }
+      }
+      lsSet(DB.key(c,obj.id), {id:obj.id, _t:w._t||obj._t||Date.now(), d:obj});
+      n++;
+    });
+  });
+  if(pack.settings){
+    if(mode==='replace') lsSet(NS+':settings', pack.settings);
+    else { const s=Settings.get(); Object.keys(pack.settings).forEach(k=>{ if(!s[k]) s[k]=pack.settings[k]; }); lsSet(NS+':settings', s); }
+  }
+  return {n:n, merged:merged};
+}
+function download(name, text, mime){
+  try{
+    const blob = new Blob([text], {type:(mime||'application/json')+';charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 400);
+    return true;
+  }catch(e){ toast('导出失败：'+e.message,'bad'); return false; }
+}
+function csv(rows, headers){
+  const q = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  return '\ufeff' + [headers.map(q).join(',')].concat(rows.map(r=>headers.map(h=>q(r[h])).join(','))).join('\r\n');
+}
+
+/* ---------- 最小 XLSX 写入器：手写 zip（store 不压缩），零外部依赖 ---------- */
+const CRC_T = (function(){
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); t[n]=c>>>0; }
+  return t;
+})();
+function crc32(b){ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c>>>8); return (c ^ 0xFFFFFFFF)>>>0; }
+function u8s(s){ return new TextEncoder().encode(s); }
+function xesc(s){
+  return String(s==null?'':s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function colName(i){ let s=''; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; }
+function sheetXml(rows){
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+  rows.forEach(function(row,ri){
+    x+='<row r="'+(ri+1)+'">';
+    row.forEach(function(v,ci){
+      if(v===null||v===undefined||v==='') return;
+      const ref=colName(ci)+(ri+1);
+      if(typeof v==='number'&&isFinite(v)) x+='<c r="'+ref+'"><v>'+v+'</v></c>';
+      else x+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>';
+    });
+    x+='</row>';
+  });
+  return x+'</sheetData></worksheet>';
+}
+function zipStore(files){
+  const parts=[], central=[]; let offset=0;
+  files.forEach(function(f){
+    const nb=u8s(f.name), crc=crc32(f.data), size=f.data.length;
+    const lh=new Uint8Array(30+nb.length), lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true); lv.setUint16(4,20,true); lv.setUint16(6,0x0800,true); lv.setUint16(8,0,true);
+    lv.setUint16(10,0,true); lv.setUint16(12,0,true); lv.setUint32(14,crc,true);
+    lv.setUint32(18,size,true); lv.setUint32(22,size,true); lv.setUint16(26,nb.length,true); lv.setUint16(28,0,true);
+    lh.set(nb,30);
+    parts.push(lh, f.data);
+    const ch=new Uint8Array(46+nb.length), cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0x0800,true);
+    cv.setUint16(10,0,true); cv.setUint16(12,0,true); cv.setUint16(14,0,true); cv.setUint32(16,crc,true);
+    cv.setUint32(20,size,true); cv.setUint32(24,size,true); cv.setUint16(28,nb.length,true);
+    cv.setUint16(30,0,true); cv.setUint16(32,0,true); cv.setUint16(34,0,true); cv.setUint16(36,0,true);
+    cv.setUint32(38,0,true); cv.setUint32(42,offset,true);
+    ch.set(nb,46);
+    central.push(ch);
+    offset += lh.length + size;
+  });
+  let cdSize=0; central.forEach(function(c){ cdSize+=c.length; });
+  const eo=new Uint8Array(22), ev=new DataView(eo.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true);
+  ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true); ev.setUint32(16,offset,true); ev.setUint16(20,0,true);
+  const all=parts.concat(central).concat([eo]);
+  let total=0; all.forEach(function(p){ total+=p.length; });
+  const res=new Uint8Array(total); let pos=0;
+  all.forEach(function(p){ res.set(p,pos); pos+=p.length; });
+  return res;
+}
+function buildXlsx(sheets){
+  const files=[];
+  files.push({name:'[Content_Types].xml', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    sheets.map(function(s,i){ return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('')+
+    '</Types>')});
+  files.push({name:'_rels/.rels', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+    '</Relationships>')});
+  files.push({name:'xl/workbook.xml', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+
+    sheets.map(function(s,i){ return '<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; }).join('')+
+    '</sheets></workbook>')});
+  files.push({name:'xl/_rels/workbook.xml.rels', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    sheets.map(function(s,i){ return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; }).join('')+
+    '</Relationships>')});
+  sheets.forEach(function(s,i){ files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml', data:u8s(sheetXml(s.rows))}); });
+  return zipStore(files);
+}
+/* 把工作台里的数据组装成 5 个工作表 */
+function workbookSheets(){
+  const projRows=[['编号','项目名称','科室','对接人','优先级','阶段','状态','目标','验收指标','计划完成','最近记录','跟进条数','未完成待办','备注']];
+  projects().forEach(function(p){ const d=projDerived(p);
+    projRows.push([p.code||'', p.name, deptName(p.deptId), p.contact||'', p.priority||'', p.stage?(p.stage+' '+STAGES[p.stage].name):'', p.status||'',
+      p.goal||'', p.metric||'', p.planEnd||'', d.last?d.last.date:'', d.follows, d.open, p.note||'']); });
+  const folRows=[['日期','类型','科室','项目','记录人','标题','内容','关键原话','下一步','下一步负责人','截止','下一步状态']];
+  allFollows().forEach(function(f){ const p=projById(f.projectId);
+    folRows.push([f.date||'', f.type||'', p?deptName(p.deptId):'', p?projLabel(p):'（项目已删除）', f.by||'',
+      f.title||'', f.content||'', f.quote||'', f.next||'', f.nextOwner||'', f.nextDue||'', f.nextSt==='done'?'已完成':'未完成']); });
+  const todoRows=[['下一步','项目','科室','负责人','截止','是否逾期']];
+  allTodos().forEach(function(t){ todoRows.push([t.f.next, t.p?projLabel(t.p):'（项目已删除）',
+    t.p?deptName(t.p.deptId):'', t.f.nextOwner||(t.p&&t.p.contact)||'', t.due||'', t.late?'是':'']); });
+  const repRows=[['报告日期','汇报周期','汇报对象','汇报人','记录条数','覆盖项目数','本周总结','问题与风险','下周计划','需要支持']];
+  DB.all('reports').sort(function(a,b){ return (a.date||'')>(b.date||'')?1:-1; }).forEach(function(r){
+    repRows.push([r.date||'', (r.periodStart||'')+' ~ '+(r.periodEnd||''), r.toWhom||'', r.reporter||'',
+      (r.items||[]).length, (r.projectRows||[]).length, r.summary||'', r.issues||'', r.next||'', r.need||'']); });
+  const infoRows=[['工作台','广州广大整形医院 · FDE 工作台'],['导出时间', fmtTime(Date.now())],
+    ['工作方法','发现需求 → 确认方案 → 搭建测试 → 试点运行 → 上线推广'],
+    ['记录条数','项目 '+DB.count('projects')+' / 跟进 '+DB.count('followups')+' / 科室 '+DB.count('depts')+' / 汇报 '+DB.count('reports')],
+    ['',''],['阶段说明','']];
+  SIDS.forEach(function(s){ infoRows.push([s+' '+STAGES[s].name, STAGES[s].desc+' 产出：'+STAGES[s].output]); });
+  return [
+    {name:'说明', rows:infoRows},
+    {name:'项目台账', rows:projRows},
+    {name:'跟进记录', rows:folRows},
+    {name:'待办', rows:todoRows},
+    {name:'汇报记录', rows:repRows}
+  ];
+}
+
+/* =========================================================================
+   汇报：一份内容模型 → 网页/打印 + Word
+   ========================================================================= */
+function reportModel(rep){
+  const B=[];
+  const items=rep.items||[], projRows=rep.projectRows||[];
+  B.push({t:'h1', text:'FDE 工作汇报'});
+  B.push({t:'sub', text:'广州广大整形医院　'+fmtDate(rep.periodStart)+' 至 '+fmtDate(rep.periodEnd)+'　汇报人：'+(rep.reporter||'—')+'　报告日期：'+fmtDate(rep.date)});
+  B.push({t:'h2', text:'一、本周工作概览'});
+  B.push({t:'kv', rows:[
+    ['汇报周期', fmtDate(rep.periodStart)+' 至 '+fmtDate(rep.periodEnd)],
+    ['汇报对象', rep.toWhom||'—'],
+    ['汇报人', rep.reporter||'—'],
+    ['记录条数', items.length+' 条'],
+    ['覆盖项目', projRows.length+' 个']
+  ]});
+  if(rep.summary) B.push({t:'p', text:rep.summary});
+  B.push({t:'h2', text:'二、本周工作记录'});
+  if(items.length) B.push({t:'table', head:['日期','项目','类型','事项','记录人'],
+    rows:items.map(function(x){ return [x.date||'', x.project||'', x.type||'', x.title||'', x.by||'']; }) });
+  else B.push({t:'p', text:'本周暂无记录。'});
+  B.push({t:'h2', text:'三、项目进展'});
+  if(projRows.length) B.push({t:'table', head:['项目','科室','当前阶段','状态'],
+    rows:projRows.map(function(x){ return [x.project||'', x.dept||'', x.stage||'', x.status||'']; }) });
+  else B.push({t:'p', text:'本周未涉及项目。'});
+  B.push({t:'h2', text:'四、问题与风险'});
+  B.push({t:'p', text:(rep.issues||'').trim() || '本周无新增问题。'});
+  B.push({t:'h2', text:'五、下周计划'});
+  B.push({t:'p', text:(rep.next||'').trim() || '待补充。'});
+  B.push({t:'h2', text:'六、需要支持与决策'});
+  B.push({t:'p', text:(rep.need||'').trim() || '暂无。'});
+  B.push({t:'sig', rows:[['汇报人', rep.reporter||''],['汇报对象', rep.toWhom||'']]});
+  return B;
+}
+function renderReportHtml(blocks){
+  let h='<div class="report">';
+  blocks.forEach(function(b){
+    if(b.t==='h1') h+='<h1 class="r-h1">'+esc(b.text)+'</h1>';
+    else if(b.t==='sub') h+='<div class="r-sub">'+esc(b.text)+'</div>';
+    else if(b.t==='h2') h+='<h2 class="r-h2">'+esc(b.text)+'</h2>';
+    else if(b.t==='p') h+='<p class="r-p">'+esc(b.text)+'</p>';
+    else if(b.t==='kv') h+='<table class="r-kv"><tbody>'+b.rows.map(function(r){
+        return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</tbody></table>';
+    else if(b.t==='table') h+='<table class="r-t"><thead><tr>'+b.head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+
+        '</tr></thead><tbody>'+b.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table>';
+    else if(b.t==='sig') h+='<table class="r-sig"><tbody>'+b.rows.map(function(r){
+        return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1]||'')+'</td><td class="r-sign">签字：</td><td class="r-sign">日期：</td></tr>'; }).join('')+'</tbody></table>';
+  });
+  return h+'</div>';
+}
+function docxPara(text, style){
+  const pr = style ? '<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>' : '';
+  return '<w:p>'+pr+'<w:r><w:t xml:space="preserve">'+xesc(text)+'</w:t></w:r></w:p>';
+}
+function docxCell(v, head){
+  return '<w:tc><w:tcPr>'+(head?'<w:shd w:val="clear" w:color="auto" w:fill="F2F7F8"/>':'')+'</w:tcPr>'+
+    '<w:p><w:r>'+(head?'<w:rPr><w:b/></w:rPr>':'')+'<w:t xml:space="preserve">'+xesc(v)+'</w:t></w:r></w:p></w:tc>';
+}
+function docxTable(head, rows){
+  let t='<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+
+    '<w:top w:val="single" w:sz="4" w:color="BFBFBF"/><w:left w:val="single" w:sz="4" w:color="BFBFBF"/>'+
+    '<w:bottom w:val="single" w:sz="4" w:color="BFBFBF"/><w:right w:val="single" w:sz="4" w:color="BFBFBF"/>'+
+    '<w:insideH w:val="single" w:sz="4" w:color="BFBFBF"/><w:insideV w:val="single" w:sz="4" w:color="BFBFBF"/>'+
+    '</w:tblBorders></w:tblPr>';
+  if(head) t+='<w:tr>'+head.map(function(v){ return docxCell(v,true); }).join('')+'</w:tr>';
+  rows.forEach(function(r){ t+='<w:tr>'+r.map(function(v){ return docxCell(v,false); }).join('')+'</w:tr>'; });
+  return t+'</w:tbl>';
+}
+function docxStyles(){
+  const st=function(id,name,sz,bold,after,color,dflt){
+    return '<w:style w:type="paragraph"'+(dflt?' w:default="1"':'')+' w:styleId="'+id+'"><w:name w:val="'+name+'"/>'+
+      '<w:pPr><w:spacing w:before="0" w:after="'+after+'"/></w:pPr>'+
+      '<w:rPr>'+(bold?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/>'+(color?'<w:color w:val="'+color+'"/>':'')+
+      '<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/></w:rPr></w:style>';
+  };
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>'+
+      '<w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:rPrDefault>'+
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+    st('Normal','Normal',21,false,120,'',true)+
+    st('Heading1','heading 1',32,true,160,'1F4E5F')+
+    st('Heading2','heading 2',24,true,100,'1F4E5F')+
+    st('Subtitle','Subtitle',18,false,200,'5D6B7A')+
+    '</w:styles>';
+}
+function buildDocx(blocks, title){
+  let body='';
+  blocks.forEach(function(b){
+    if(b.t==='h1') body+=docxPara(b.text,'Heading1');
+    else if(b.t==='sub') body+=docxPara(b.text,'Subtitle');
+    else if(b.t==='h2') body+=docxPara(b.text,'Heading2');
+    else if(b.t==='p') body+=docxPara(b.text);
+    else if(b.t==='kv') body+=docxTable(null, b.rows.map(function(r){ return [r[0], r[1]]; }));
+    else if(b.t==='table') body+=docxTable(b.head, b.rows);
+    else if(b.t==='sig') body+=docxTable(null, b.rows.map(function(r){ return [r[0], r[1]||'', '签字：', '日期：']; }));
+    body+=docxPara('');
+  });
+  if(title) body=docxPara(title,'Subtitle')+body;
+  return zipStore([
+    {name:'[Content_Types].xml', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+      '<Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'+
+      '</Types>')},
+    {name:'_rels/.rels', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'+
+      '</Relationships>')},
+    {name:'word/_rels/document.xml.rels', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+      '</Relationships>')},
+    {name:'word/styles.xml', data:u8s(docxStyles())},
+    {name:'word/document.xml', data:u8s('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418"/></w:sectPr>'+
+      '</w:body></w:document>')}
+  ]);
+}
+
+/* =========================================================================
+   种子 / 首次打开
+   ========================================================================= */
+function bootData(){
+  const meta = lsGet(NS+':meta', null) || {v:SCHEMA, ring:0, born:Date.now()};
+  if(!DB.count('depts') && !meta.seededDepts){
+    DEPT_SEED.forEach(d=>DB.put('depts', {name:d[0], note:d[1]}));
+    meta.seededDepts = 1;
+  }
+  lsSet(NS+':meta', meta);
+}
+
+/* =========================================================================
+   界面辅助
+   ========================================================================= */
+const STATE = {q:'', filterDept:'', filterStage:'', filterStatus:'', filterProject:'', filterType:'',
+               todoBy:'project', pid:'', rid:'', pick:{}};
+
+function card(t, s, body, actions, cls){
+  return '<div class="card '+(cls||'')+'">'+
+    (t ? '<div class="card-h"><div class="card-t">'+t+'</div>'+
+         (s?'<div class="card-s">'+s+'</div>':'')+'<div class="sp"></div>'+(actions||'')+'</div>' : '')+
+    (body ? '<div class="card-b">'+body+'</div>' : '')+'</div>';
+}
+function pill(t, cls){ return '<span class="pill '+(cls||'')+'">'+esc(t)+'</span>'; }
+function stagePill(s){ const st=STAGES[s]; return st ? '<span class="pill '+s.toLowerCase()+'">'+s+' '+esc(st.name)+'</span>' : pill('未进入阶段'); }
+function statusPill(st){
+  const m={'进行中':'info','已完成':'ok','未启动':'','已暂停':'warn','已终止':'bad'};
+  return '<span class="pill '+(m[st]||'')+'">'+esc(st||'未启动')+'</span>';
+}
+function priorityPill(p){
+  const m={P0:'bad',P1:'warn',P2:''};
+  return '<span class="pill '+(m[p]||'')+'">'+esc(p||'P2')+'</span>';
+}
+function kv(k,v){ return '<div class="fld"><div class="flb">'+k+'</div><div style="font-size:12.5px">'+(v||'<span class="mut3">—</span>')+'</div></div>'; }
+function emptyBox(msg, btn){ return '<div class="t-empty">'+msg+(btn?'<div class="mt12">'+btn+'</div>':'')+'</div>'; }
+
+function optDepts(sel, all){
+  return (all?'<option value="">全部科室</option>':'<option value="">（未指定科室）</option>') +
+    depts().map(d=>'<option value="'+d.id+'"'+(sel===d.id?' selected':'')+'>'+esc(d.name)+'</option>').join('');
+}
+function optProjects(sel, all){
+  let h = all?'<option value="">全部项目</option>':'';
+  depts().forEach(d=>{
+    const ps = projects().filter(p=>p.deptId===d.id);
+    if(!ps.length) return;
+    h += '<optgroup label="'+esc(d.name)+'">'+ps.map(p=>
+      '<option value="'+p.id+'"'+(sel===p.id?' selected':'')+'>'+esc(projLabel(p))+'</option>').join('')+'</optgroup>';
+  });
+  const orphan = projects().filter(p=>!byId('depts',p.deptId));
+  if(orphan.length) h += '<optgroup label="未指定科室">'+orphan.map(p=>
+    '<option value="'+p.id+'"'+(sel===p.id?' selected':'')+'>'+esc(projLabel(p))+'</option>').join('')+'</optgroup>';
+  return h;
+}
+function matched(text){
+  const q = STATE.q.trim().toLowerCase();
+  if(!q) return true;
+  return String(text||'').toLowerCase().indexOf(q)>=0;
+}
+function projMatches(p){
+  if(STATE.filterDept && p.deptId!==STATE.filterDept) return false;
+  if(STATE.filterStage && p.stage!==STATE.filterStage) return false;
+  if(STATE.filterStatus && p.status!==STATE.filterStatus) return false;
+  if(STATE.q){
+    const hay=[p.code,p.name,p.contact,p.goal,p.metric,p.note,deptName(p.deptId)].join(' ');
+    if(!matched(hay)) return false;
+  }
+  return true;
+}
+function followMatches(f){
+  if(STATE.filterDept){ const p=projById(f.projectId); if(!p || p.deptId!==STATE.filterDept) return false; }
+  if(STATE.q){
+    const hay=[f.title,f.content,f.quote,f.next,projLabel(projById(f.projectId)),f.by].join(' ');
+    if(!matched(hay)) return false;
+  }
+  return true;
+}
+function filterBar(extra){
+  return '<div class="card mb12 no-print"><div class="card-b" style="padding:10px 12px">'+
+    '<div class="row wrap" style="gap:8px">'+
+    '<select class="sel" style="width:auto;min-width:130px" data-change="fDept">'+optDepts(STATE.filterDept,true)+'</select>'+
+    '<select class="sel" style="width:auto;min-width:120px" data-change="fStage"><option value="">全部阶段</option>'+
+      SIDS.map(s=>'<option value="'+s+'"'+(STATE.filterStage===s?' selected':'')+'>'+s+' '+esc(STAGES[s].name)+'</option>').join('')+'</select>'+
+    '<select class="sel" style="width:auto;min-width:120px" data-change="fStatus"><option value="">全部状态</option>'+
+      P_STATUS.map(s=>'<option'+(STATE.filterStatus===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+
+    (extra||'')+
+    '<div class="sp"></div>'+
+    '<button class="btn sm" data-act="clearFilter">清除筛选</button>'+
+    '</div></div></div>';
+}
+
+/* =========================================================================
+   导航
+   ========================================================================= */
+const VIEWS = [
+  {g:'工作', items:[
+    {id:'dash',   ic:'◈', name:'工作台',   desc:'我的项目、最近记录和待办'},
+    {id:'projects',ic:'▦', name:'项目',     desc:'我负责的 FDE 项目'},
+    {id:'follow', ic:'✎', name:'跟进记录', desc:'谁、什么时候、做了什么（核心）'},
+    {id:'todo',   ic:'☑', name:'待办',     desc:'从跟进记录里自动汇总的下一步'}
+  ]},
+  {g:'汇报', items:[
+    {id:'reports', ic:'⎙', name:'工作汇报', desc:'周报生成与历史记录'}
+  ]},
+  {g:'设置', items:[
+    {id:'settings', ic:'⚙', name:'科室与设置', desc:'科室、我的信息'},
+    {id:'data',     ic:'⬒', name:'数据与备份', desc:'导出、恢复、快照、数据体检'},
+    {id:'help',     ic:'?', name:'使用说明',   desc:'怎么用 · 五步流程 · 常见问题'}
+  ]}
+];
+const VIEW_MAP = {};
+VIEWS.forEach(g=>g.items.forEach(i=>{ i.group=g.g; VIEW_MAP[i.id]=i; }));
+const EXTRA_VIEWS = {proj:{id:'proj', name:'项目详情', desc:'项目记录 · 跟进时间线 · 下一步'}, report:{id:'report', name:'工作汇报', desc:'周报内容，可打印或导出 Word'}};
+
+let CUR='dash', STACK=['dash'];
+
+function go(id, push){
+  if(!VIEW_MAP[id] && !EXTRA_VIEWS[id]) id='dash';
+  if(id!=='proj') STATE.pid='';
+  CUR=id;
+  if(push!==false && STACK[STACK.length-1]!==id) STACK.push(id);
+  render();
+  const v=document.getElementById('view'); if(v) v.scrollTop=0;
+}
+function goProj(id){ STATE.pid=id; CUR='proj'; STACK.push('proj'); render(); }
+
+function badges(){
+  const b={};
+  const late = allTodos().filter(t=>t.late).length;
+  if(late) b.todo={n:late, cls:'q'};
+  const projLate = projects().filter(p=>projDerived(p).overdue).length;
+  if(projLate) b.projects={n:projLate, cls:''};
+  return b;
+}
+function renderNav(){
+  const bd=badges(); let h='';
+  VIEWS.forEach(g=>{
+    h+='<div class="nav-sec">'+g.g+'</div>';
+    g.items.forEach(i=>{
+      const b=bd[i.id];
+      h+='<div class="nav-i '+((i.id===CUR || (CUR==='proj'&&i.id==='projects') || (CUR==='report'&&i.id==='reports'))?'on':'')+'" data-go="'+i.id+'" title="'+esc(i.desc)+'">'+
+         '<span class="ic">'+i.ic+'</span><span>'+esc(i.name)+'</span>'+
+         (b?'<span class="bdg '+(b.cls||'')+'">'+(b.n>99?'99+':b.n)+'</span>':'')+'</div>';
+    });
+  });
+  const nav=document.getElementById('nav'); if(nav) nav.innerHTML=h;
+  const sf=document.getElementById('sideFoot');
+  if(sf){ const s=Settings.get(); const ks=Math.round(JSON.stringify(packAll()).length/1024);
+    sf.innerHTML = (s.owner?esc(s.owner)+' · ':'')+ks+' KB 数据'+(USE_MEM?' · <span style="color:#b0720f">当前无法持久化</span>':''); }
+}
+function render(){
+  const v=VIEW_MAP[CUR] || EXTRA_VIEWS[CUR] || {name:'项目详情', desc:''};
+  const t=document.getElementById('topTitle'), s=document.getElementById('topSub');
+  if(t) t.textContent = CUR==='proj' ? projLabel(projById(STATE.pid)) : (CUR==='report' ? '工作汇报' : v.name);
+  if(s) s.textContent = CUR==='proj' ? '项目记录 · 跟进时间线 · 下一步' : v.desc;
+  renderNav();
+  const box=document.getElementById('view'); if(!box) return;
+  box.innerHTML = (RENDER[CUR] || function(){ return emptyBox('该视图尚未实现'); })();
+  bindView(box);
+  if(AFTER[CUR]) AFTER[CUR](box);
+}
+const RENDER={}, ACT={}, CHANGE={}, AFTER={};
+
+/* =========================================================================
+   工作台首页
+   ========================================================================= */
+RENDER.dash = function(){
+  const ps = projects().filter(projMatches);
+  const running = ps.filter(p=>p.status==='进行中');
+  const lateProjects = ps.filter(p=>projDerived(p).overdue);
+  const todos = allTodos();
+  const weekAgo = addDays(today(),-7);
+  const recent = allFollows().filter(f=>(f.date||'')>=weekAgo);
+  const s = Settings.get();
+
+  if(!DB.count('projects')){
+    return '<div class="hello mb16"><div><div class="hello-t">'+(s.owner?'你好，'+esc(s.owner):'你好')+'</div>'+
+      '<div class="hello-s">FDE 工作台只做一件事：把项目往前推的过程记下来。</div></div></div>'+
+      card('开始使用：三步记起来','不用先学一套复杂流程，先记起来',
+        '<div class="step"><div class="no">1</div><div><b>新建一个项目</b><div class="small muted">一个项目 = 一个科室里要落地的 AI 场景。写清科室、对接人和一句话目标。</div><div class="mt8"><button class="btn pri sm" data-act="newProject">新建项目</button> <button class="btn sm" data-act="loadDemo">载入示例看看</button></div></div></div>'+
+        '<div class="step"><div class="no">2</div><div><b>每做一件事，记一条</b><div class="small muted">访谈、需求、进展、问题、决策、交付、培训……点右上角「＋ 记一条」。</div></div></div>'+
+        '<div class="step"><div class="no">3</div><div><b>有下一步就填上</b><div class="small muted">填了下一步和截止日期，会自动出现在「待办」里，不会忘。</div></div></div>','','');
+  }
+
+  let h='';
+  h+='<div class="hello mb16"><div><div class="hello-t">'+(s.owner?'你好，'+esc(s.owner):'你好')+'</div>'+
+     '<div class="hello-s">今天把哪件事往前推一点？当前有 '+running.length+' 个项目在推进。</div></div>'+
+     '<div class="sp"></div><div class="row no-print"><button class="btn sm" data-act="newProject">＋ 新建项目</button>'+
+     '<button class="btn pri sm" data-act="quickFollow">＋ 记一条</button></div></div>';
+
+  h+='<div class="grid g4 mb16">'+
+     '<div class="kpi"><div class="n">'+running.length+'</div><div class="l">进行中项目</div><div class="s">共 '+ps.length+' 个项目 · '+DB.count('depts')+' 个科室</div></div>'+
+     '<div class="kpi"><div class="n">'+recent.length+'</div><div class="l">近 7 天记录</div><div class="s">累计 '+DB.count('followups')+' 条</div></div>'+
+     '<div class="kpi"><div class="n" style="color:'+(todos.filter(t=>t.late).length?'var(--warn)':'inherit')+'">'+todos.length+'</div><div class="l">未完成待办</div><div class="s">其中逾期 '+todos.filter(t=>t.late).length+' 条</div></div>'+
+     '<div class="kpi"><div class="n" style="color:'+(lateProjects.length?'var(--bad)':'inherit')+'">'+lateProjects.length+'</div><div class="l">逾期项目</div><div class="s">'+(lateProjects.length?'需要马上跟进':'暂无逾期')+'</div></div>'+
+     '</div>';
+
+  const list = ps.slice(0,9);
+  const rows = list.map(function(p){
+    const d=projDerived(p);
+    const next = allTodos().filter(t=>t.p && t.p.id===p.id)[0];
+    return '<tr class="clk" data-act="goProj" data-id="'+p.id+'">'+
+      '<td><b>'+esc(p.name)+'</b><div class="tiny mut3">'+esc(p.code||'')+'</div></td>'+
+      '<td class="small">'+esc(deptName(p.deptId))+'</td>'+
+      '<td>'+stagePill(p.stage)+'</td>'+
+      '<td>'+statusPill(p.status)+'</td>'+
+      '<td class="small">'+(d.last?fmtDate(d.last.date)+' · '+esc(d.last.title||d.last.type):'<span class="mut3">还没有记录</span>')+'</td>'+
+      '<td class="small">'+(next?esc(next.f.next)+(next.due?'<div class="tiny mut3">'+fmtDate(next.due)+'</div>':''):'<span class="mut3">—</span>')+'</td></tr>';
+  }).join('');
+  h+=card('项目进展','点一行进入项目', list.length?'<div class="tw"><table class="t"><thead><tr><th>项目</th><th>科室</th><th>阶段</th><th>状态</th><th>最近记录</th><th>下一步</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      : emptyBox('还没有项目','<button class="btn pri" data-act="newProject">新建项目</button>'),
+      '<button class="btn sm no-print" data-go="projects">全部项目</button>','mb16');
+
+  h+='<div class="grid g2 mb16" style="align-items:start">'+
+    card('最近记录','近 7 天 '+recent.length+' 条',
+      recent.length?'<div class="tl">'+recent.slice(0,8).map(f=>followItem(f,true)).join('')+'</div>'
+        : emptyBox('还没有记录','<button class="btn pri" data-act="quickFollow">记第一条</button>'),
+      '<button class="btn sm no-print" data-go="follow">全部记录</button>')+
+    card('需要盯的下一步','从记录里自动汇总',
+      todos.length?'<div>'+todos.slice(0,8).map(function(t){
+        return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line2);gap:8px;flex-wrap:wrap">'+
+          '<div style="flex:1;min-width:180px"><div class="small">'+esc(t.f.next)+'</div>'+
+          '<div class="tiny mut3">'+(t.p?esc(projLabel(t.p))+' · '+esc(deptName(t.p.deptId)):'项目已删除')+'</div></div>'+
+          '<span class="pill '+(t.late?'bad':'')+'">'+(t.due?fmtDate(t.due)+' '+relDays(t.due):'未定截止')+'</span>'+
+          '<button class="btn sm no-print" data-act="toggleNext" data-id="'+t.f.id+'">完成</button></div>';
+      }).join('')+'</div>':emptyBox('没有未完成的下一步'),
+      '<button class="btn sm no-print" data-go="todo">全部待办</button>')+
+    '</div>';
+  return h;
+};
+
+/* =========================================================================
+   项目列表
+   ========================================================================= */
+RENDER.projects = function(){
+  const ps = projects().filter(projMatches);
+  let h=filterBar();
+  h+='<div class="row mb12"><div class="small muted">共 '+ps.length+' 个项目'+(STATE.q?' · 搜索：'+esc(STATE.q):'')+'</div>'+
+     '<div class="sp"></div><button class="btn sm" data-act="exportProjectsCsv">导出 CSV</button>'+
+     '<button class="btn pri sm" data-act="newProject">＋ 新建项目</button></div>';
+  if(!ps.length) return h+card('','',emptyBox('没有项目，或者筛选后没有结果',
+    '<button class="btn pri" data-act="newProject">新建项目</button> <button class="btn" data-act="clearFilter">清除筛选</button>'));
+  h+='<div class="card"><div class="card-b p0"><div class="tw"><table class="t"><thead><tr>'+
+     '<th>项目</th><th>科室</th><th>对接人</th><th>优先级</th><th>阶段</th><th>状态</th><th>最近记录</th><th>待办</th><th>计划完成</th>'+
+     '</tr></thead><tbody>';
+  ps.forEach(function(p){
+    const d=projDerived(p);
+    h+='<tr class="clk" data-act="goProj" data-id="'+p.id+'">'+
+      '<td><b>'+esc(p.name)+'</b><div class="tiny mut3">'+esc(p.code||'')+(p.goal?' · '+esc(p.goal).slice(0,30):'')+'</div></td>'+
+      '<td class="small">'+esc(deptName(p.deptId))+'</td>'+
+      '<td class="small">'+esc(p.contact||'—')+'</td>'+
+      '<td>'+priorityPill(p.priority)+'</td>'+
+      '<td class="nowrap">'+stagePill(p.stage)+'</td>'+
+      '<td>'+statusPill(p.status)+'</td>'+
+      '<td class="nowrap small">'+(d.last?fmtDate(d.last.date):'<span class="mut3">—</span>')+'</td>'+
+      '<td>'+(d.open?'<span class="pill '+(d.late?'bad':'')+'">'+d.open+'</span>':'<span class="mut3">0</span>')+'</td>'+
+      '<td class="nowrap small">'+(p.planEnd?fmtDate(p.planEnd):'—')+(d.overdue?' <span class="pill bad">逾期</span>':'')+'</td>'+
+      '</tr>';
+  });
+  h+='</tbody></table></div></div></div>';
+  return h;
+};
+
+/* =========================================================================
+   项目详情
+   ========================================================================= */
+RENDER.proj = function(){
+  const p = projById(STATE.pid);
+  if(!p) return card('','',emptyBox('项目不存在或已删除','<button class="btn" data-go="projects">返回项目列表</button>'));
+  const d=projDerived(p), fs=followOf(p.id);
+  const todos=allTodos().filter(t=>t.p && t.p.id===p.id);
+  const nx=nextStage(p.stage);
+  const idx=SIDS.indexOf(p.stage);
+
+  let h='<div class="row wrap mb12 no-print" style="gap:8px">'+
+    '<button class="btn" data-go="projects">← 项目列表</button><div class="sp"></div>'+
+    '<button class="btn sm pri" data-act="quickFollow" data-id="'+p.id+'">＋ 记一条</button>'+
+    (p.status==='已完成'?'<span class="pill ok">已完成</span>':(p.stage?'<button class="btn sm '+(nx?'':'pri')+'" data-act="advanceStage" data-id="'+p.id+'">'+(nx?'推进到 '+nx:'标记完成')+'</button>':'<button class="btn sm pri" data-act="advanceStage" data-id="'+p.id+'">进入 S1</button>'))+
+    '<button class="btn sm" data-act="editProject" data-id="'+p.id+'">编辑</button>'+
+    '<button class="btn sm dgr" data-act="delProject" data-id="'+p.id+'">删除</button></div>';
+
+  h+='<div class="card mb16"><div class="card-b">'+
+    '<div class="row wrap" style="gap:7px">'+priorityPill(p.priority)+stagePill(p.stage)+statusPill(p.status)+
+      '<span class="tiny mut3">'+(p.code||'')+'</span></div>'+
+    '<div style="font-size:19px;font-weight:700;margin:9px 0 4px">'+esc(p.name)+'</div>'+
+    '<div class="small muted">'+esc(deptName(p.deptId))+' · 对接人 '+esc(p.contact||'—')+' · 计划完成 '+(p.planEnd?fmtDate(p.planEnd):'—')+
+      (d.overdue?' · <span style="color:var(--bad)">已逾期 '+Math.abs(dayDiff(today(),p.planEnd))+' 天</span>':'')+'</div>'+
+    '<div class="flow">'+SIDS.map(function(s,i){
+      const cls = p.stage===s ? 'on' : (idx>=0 && i<idx ? 'done' : '');
+      return '<div class="flow-i '+cls+'"><b>'+s+'</b>'+esc(STAGES[s].name)+'</div>';
+    }).join('')+'</div>'+
+    '<div class="note mt8">'+(p.stage?('<b>当前阶段：'+p.stage+' '+esc(STAGES[p.stage].name)+'</b><br>'+esc(STAGES[p.stage].desc)+'<div class="tiny mt8">这个阶段要拿到：'+esc(STAGES[p.stage].output)+'</div>')
+      :'还没有进入阶段。点「进入 S1」开始记录需求。')+'</div>'+
+    '</div></div>';
+
+  h+='<div class="grid g2 mb16" style="align-items:start">'+
+    card('项目信息','', '<div class="grid g2">'+
+      kv('目标', esc(p.goal))+
+      kv('验收指标', esc(p.metric))+
+      kv('所属科室', esc(deptName(p.deptId)))+
+      kv('对接人', esc(p.contact))+
+      kv('计划完成', p.planEnd?fmtDate(p.planEnd):'')+
+      kv('创建日期', p.createdAt?fmtDate(p.createdAt):'')+
+      '</div>'+(p.note?'<div class="note mt8">'+esc(p.note)+'</div>':''))+
+    card('下一步','', todos.length?('<div>'+todos.map(function(t){
+      return '<div class="row" style="gap:8px;padding:8px 0;border-bottom:1px solid var(--line2);flex-wrap:wrap">'+
+        '<div style="flex:1;min-width:180px"><div class="small">'+esc(t.f.next)+'</div>'+
+        '<div class="tiny mut3">'+esc(t.f.nextOwner||p.contact||'')+' · 来源 '+fmtDate(t.f.date)+'</div></div>'+
+        '<span class="pill '+(t.late?'bad':'')+'">'+(t.due?fmtDate(t.due)+' '+relDays(t.due):'未定截止')+'</span>'+
+        '<button class="btn sm no-print" data-act="toggleNext" data-id="'+t.f.id+'">完成</button></div>';
+    }).join('')+'</div>'):'<div class="small mut3">没有未完成的下一步。记一条跟进时填上「下一步」就会出现在这里。</div>')+
+    '</div>';
+
+  h+='<div class="grid g2" style="align-items:start">'+
+    card('跟进记录', fs.length+' 条',
+      fs.length?'<div class="tl">'+fs.map(f=>followItem(f)).join('')+'</div>':emptyBox('这个项目还没有记录','<button class="btn pri" data-act="quickFollow" data-id="'+p.id+'">记第一条</button>'),
+      '<button class="btn sm no-print" data-act="quickFollow" data-id="'+p.id+'">＋ 记一条</button>')+
+    card('项目小结','自动汇总', 
+      '<div class="grid g2">'+
+      '<div class="kpi"><div class="n">'+d.follows+'</div><div class="l">累计记录</div></div>'+
+      '<div class="kpi"><div class="n">'+d.open+'</div><div class="l">未完成下一步</div></div>'+
+      '<div class="kpi"><div class="n">'+(fs.filter(f=>f.type==='问题').length)+'</div><div class="l">问题记录</div></div>'+
+      '<div class="kpi"><div class="n">'+(fs.filter(f=>f.type==='交付').length)+'</div><div class="l">交付记录</div></div>'+
+      '</div>'+
+      '<div class="tiny mut3 mt12">'+(d.last?('最后一次记录：'+fmtDate(d.last.date)+' · '+esc(d.last.title||d.last.type)):'还没有记录')+'</div>')+
+    '</div>';
+  return h;
+};
+
+/* =========================================================================
+   跟进记录
+   ========================================================================= */
+function followItem(f, compact){
+  const p = projById(f.projectId);
+  const t = f.type||'其他';
+  let h='<div class="tl-i t-'+esc(t)+'">';
+  h+='<div class="tl-h"><span class="pill '+(TYPE_CLS[t]||'')+'">'+esc(t)+'</span>'+
+     '<b class="small">'+esc(f.title||'（未填标题）')+'</b>'+
+     '<span class="tl-d">'+fmtDate(f.date)+' · '+esc(f.by||'')+'</span>'+
+     (p?'<span class="pill">'+esc(projLabel(p))+'</span>':'<span class="pill bad">项目已删除</span>')+
+     '</div>';
+  if(f.content) h+='<div class="tl-c">'+esc(f.content)+'</div>';
+  if(f.quote) h+='<div class="tl-q">原话：'+esc(f.quote)+'</div>';
+  if(f.next) h+='<div class="tl-n">→ 下一步：'+esc(f.next)+(f.nextDue?'（'+fmtDate(f.nextDue)+' · '+relDays(f.nextDue)+'）':'')+
+    ' '+(f.nextSt==='done'?'<span class="pill ok">已完成</span>':'<span class="pill warn">未完成</span>')+
+    (f.nextOwner?' <span class="mut3 tiny">'+esc(f.nextOwner)+'</span>':'')+'</div>';
+  if(!compact){
+    h+='<div class="row mt8 no-print" style="gap:6px">'+
+       '<button class="btn sm" data-act="editFollow" data-id="'+f.id+'">编辑</button>'+
+       (f.next?'<button class="btn sm" data-act="toggleNext" data-id="'+f.id+'">'+(f.nextSt==='done'?'标记未完成':'标记已完成')+'</button>':'')+
+       '<button class="btn sm dgr" data-act="delFollow" data-id="'+f.id+'">删除</button>'+
+       '</div>';
+  }
+  return h+'</div>';
+}
+RENDER.follow = function(){
+  const fs = allFollows().filter(followMatches);
+  let h='<div class="card mb12 no-print"><div class="card-b" style="padding:10px 12px"><div class="row wrap" style="gap:8px">'+
+    '<select class="sel" style="width:auto;min-width:180px" data-change="fProject">'+optProjects(STATE.filterProject||'',true)+'</select>'+
+    '<select class="sel" style="width:auto;min-width:120px" data-change="fType"><option value="">全部类型</option>'+
+      FOLLOW_TYPES.map(t=>'<option'+(STATE.filterType===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'+
+    '<select class="sel" style="width:auto;min-width:130px" data-change="fDept">'+optDepts(STATE.filterDept,true)+'</select>'+
+    '<div class="sp"></div><button class="btn sm" data-act="clearFilter">清除筛选</button>'+
+    '<button class="btn pri sm" data-act="quickFollow">＋ 记一条</button></div></div></div>';
+  h+='<div class="row mb12"><div class="small muted">共 '+fs.length+' 条记录'+(STATE.q?'（搜索：'+esc(STATE.q)+'）':'')+'</div>'+
+     '<div class="sp"></div><button class="btn sm" data-act="exportFollowCsv">导出 CSV</button></div>';
+  if(!fs.length) return h+card('','',emptyBox('没有记录，或者筛选后没有结果','<button class="btn pri" data-act="quickFollow">记一条</button>'));
+  const byDate={};
+  fs.forEach(f=>{ const k=f.date||'未填日期'; (byDate[k]=byDate[k]||[]).push(f); });
+  h+='<div class="card"><div class="card-b"><div class="tl">';
+  Object.keys(byDate).sort((a,b)=>b.localeCompare(a)).forEach(k=>{
+    h+='<div class="row mb8"><b class="small">'+fmtDate(k)+'</b><span class="tiny mut3">'+relDays(k)+' · '+byDate[k].length+' 条</span></div>';
+    h+=byDate[k].map(f=>followItem(f)).join('');
+    h+='<div style="height:6px"></div>';
+  });
+  h+='</div></div></div>';
+  return h;
+};
+
+/* =========================================================================
+   待办
+   ========================================================================= */
+RENDER.todo = function(){
+  let todos = allTodos();
+  if(STATE.filterProject) todos = todos.filter(t=>t.f.projectId===STATE.filterProject);
+  if(STATE.filterDept) todos = todos.filter(t=>t.p && t.p.deptId===STATE.filterDept);
+  if(STATE.q) todos = todos.filter(t=>matched([t.f.next,projLabel(t.p),t.f.nextOwner].join(' ')));
+  let h='<div class="card mb12 no-print"><div class="card-b" style="padding:10px 12px"><div class="row wrap" style="gap:8px">'+
+    '<select class="sel" style="width:auto;min-width:180px" data-change="fProject">'+optProjects(STATE.filterProject||'',true)+'</select>'+
+    '<select class="sel" style="width:auto;min-width:130px" data-change="fDept">'+optDepts(STATE.filterDept,true)+'</select>'+
+    '<select class="sel" style="width:auto;min-width:130px" data-change="todoBy">'+
+      [['project','按项目分组'],['due','按截止时间排']].map(o=>'<option value="'+o[0]+'"'+(STATE.todoBy===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>'+
+    '<div class="sp"></div><button class="btn sm" data-act="clearFilter">清除筛选</button></div></div></div>';
+  const late=todos.filter(t=>t.late).length;
+  h+='<div class="grid g3 mb16">'+
+     '<div class="kpi"><div class="n">'+todos.length+'</div><div class="l">未完成下一步</div></div>'+
+     '<div class="kpi"><div class="n" style="color:'+(late?'var(--bad)':'inherit')+'">'+late+'</div><div class="l">已逾期</div></div>'+
+     '<div class="kpi"><div class="n">'+todos.filter(t=>!t.due).length+'</div><div class="l">没写截止时间</div></div>'+
+     '</div>';
+  if(!todos.length) return h+card('','',emptyBox('没有未完成的下一步。在记录里填「下一步」就会自动出现在这里。','<button class="btn pri" data-act="quickFollow">记一条</button>'));
+  const row = t=>'<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line2);gap:9px;flex-wrap:wrap">'+
+    '<div style="flex:1;min-width:220px"><div class="small">'+esc(t.f.next)+'</div>'+
+    '<div class="tiny mut3">'+(t.p?esc(projLabel(t.p))+' · '+esc(deptName(t.p.deptId)):'项目已删除')+' · 来源记录 '+fmtDate(t.f.date)+'</div></div>'+
+    '<span class="pill">'+esc(t.f.nextOwner||(t.p&&t.p.contact)||'')+'</span>'+
+    (t.due?'<span class="pill '+(t.late?'bad':'')+'">'+fmtDate(t.due)+' '+relDays(t.due)+'</span>':'<span class="pill warn">未定截止</span>')+
+    '<div class="row no-print" style="gap:6px">'+
+      '<button class="btn sm" data-act="toggleNext" data-id="'+t.f.id+'">完成</button>'+
+      (t.p?'<button class="btn sm" data-act="goProj" data-id="'+t.p.id+'">项目</button>':'')+
+    '</div></div>';
+  if(STATE.todoBy==='due'){ h+=card('按截止时间排','越上面越急','<div>'+todos.map(row).join('')+'</div>'); return h; }
+  const groups={};
+  todos.forEach(t=>{ const k=t.p?projLabel(t.p):'（无项目）'; (groups[k]=groups[k]||[]).push(t); });
+  Object.keys(groups).sort().forEach(k=>{
+    h+=card(k, groups[k].length+' 条 · 逾期 '+groups[k].filter(t=>t.late).length+' 条',
+      '<div>'+groups[k].map(row).join('')+'</div>','','mb12');
+  });
+  return h;
+};
+
+/* =========================================================================
+   工作汇报
+   ========================================================================= */
+RENDER.reports = function(){
+  const reps = DB.all('reports').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  let h='<div class="row mb12"><div class="small muted">共 '+reps.length+' 份汇报</div><div class="sp"></div>'+
+    '<button class="btn pri sm" data-act="newReport">＋ 生成本周周报</button></div>';
+  if(!reps.length) return h+card('工作汇报','',emptyBox('还没有汇报。点「生成本周周报」，工作台会把本周记录、项目进展、问题与下一步自动汇总成一份可打印/可导出 Word 的周报。'));
+  h+=card('历史汇报', reps.length+' 份', '<div class="tw"><table class="t" style="min-width:760px"><thead><tr>'+
+    '<th>报告日期</th><th>汇报周期</th><th>汇报对象</th><th>汇报人</th><th>记录数</th><th></th></tr></thead><tbody>'+
+    reps.map(function(r){
+      return '<tr><td class="nowrap small">'+fmtDate(r.date)+'</td>'+
+      '<td class="small">'+fmtDate(r.periodStart)+' ~ '+fmtDate(r.periodEnd)+'</td>'+
+      '<td class="small">'+esc(r.toWhom||'—')+'</td><td class="small">'+esc(r.reporter||'—')+'</td>'+
+      '<td class="small">'+((r.items||[]).length)+'</td>'+
+      '<td class="no-print nowrap"><button class="btn sm pri" data-act="openReport" data-id="'+r.id+'">查看</button>'+
+      '<button class="btn sm" data-act="exportReportDocx" data-id="'+r.id+'">Word</button>'+
+      '<button class="btn sm" data-act="editReport" data-id="'+r.id+'">改</button>'+
+      '<button class="btn sm dgr" data-act="delReport" data-id="'+r.id+'">删</button></td></tr>';
+    }).join('')+'</tbody></table></div>');
+  return h;
+};
+RENDER.report = function(){
+  const rep = DB.get('reports', STATE.rid);
+  if(!rep) return card('','',emptyBox('报告不存在或已删除','<button class="btn" data-go="reports">返回汇报列表</button>'));
+  let h='<div class="row wrap mb12 no-print" style="gap:8px">'+
+    '<button class="btn" data-go="reports">← 汇报列表</button><div class="sp"></div>'+
+    '<button class="btn pri" data-act="exportReportDocx" data-id="'+rep.id+'">导出 Word</button>'+
+    '<button class="btn" data-act="printPage">打印 / 另存 PDF</button>'+
+    '<button class="btn" data-act="editReport" data-id="'+rep.id+'">修改</button>'+
+    '<button class="btn dgr" data-act="delReport" data-id="'+rep.id+'">删除</button></div>';
+  h+=renderReportHtml(reportModel(rep));
+  return h;
+};
+
+/* =========================================================================
+   科室与设置
+   ========================================================================= */
+RENDER.settings = function(){
+  const s=Settings.get();
+  let h='';
+  h+='<div class="grid g2 mb16" style="align-items:start">'+
+    card('我的信息','出现在记录和汇报里',
+      '<div class="fld"><div class="flb">我的姓名</div><input class="inp" id="st_owner" value="'+esc(s.owner)+'" placeholder="如：张三"></div>'+
+      '<div class="fld"><div class="flb">我的岗位</div><input class="inp" id="st_role" value="'+esc(s.role)+'"></div>'+
+      '<button class="btn pri sm" data-act="saveSettings">保存</button>')+
+    card('FDE 五步工作流','不用死记，项目详情里会提示当前阶段该做什么',
+      '<div class="step"><div class="no">1</div><div><b>S1 发现需求</b><div class="small muted">'+esc(STAGES.S1.desc)+'</div></div></div>'+
+      '<div class="step"><div class="no">2</div><div><b>S2 确认方案</b><div class="small muted">'+esc(STAGES.S2.desc)+'</div></div></div>'+
+      '<div class="step"><div class="no">3</div><div><b>S3 搭建测试</b><div class="small muted">'+esc(STAGES.S3.desc)+'</div></div></div>'+
+      '<div class="step"><div class="no">4</div><div><b>S4 试点运行</b><div class="small muted">'+esc(STAGES.S4.desc)+'</div></div></div>'+
+      '<div class="step"><div class="no">5</div><div><b>S5 上线推广</b><div class="small muted">'+esc(STAGES.S5.desc)+'</div></div></div>')+
+    '</div>';
+  h+=card('科室','项目按科室归类；预置了医院常用科室，可以按实际调整',
+    '<div class="tw"><table class="t"><thead><tr><th>科室</th><th>说明</th><th>项目数</th><th></th></tr></thead><tbody>'+
+    depts().map(function(d){
+      const n=DB.find('projects',p=>p.deptId===d.id).length;
+      return '<tr><td><b>'+esc(d.name)+'</b></td><td class="small muted">'+esc(d.note||'—')+'</td><td>'+n+'</td>'+
+        '<td class="no-print nowrap"><button class="btn sm" data-act="editDept" data-id="'+d.id+'">编辑</button>'+
+        '<button class="btn sm dgr" data-act="delDept" data-id="'+d.id+'">删除</button></td></tr>';
+    }).join('')+'</tbody></table></div>',
+    '<button class="btn sm" data-act="newDept">＋ 新建科室</button>','mb16');
+  h+=card('示例数据','想先看看工作台用起来是什么样',
+    '<div class="row wrap" style="gap:8px">'+
+    (DB.find('projects',p=>p._demo).length||DB.find('followups',f=>f._demo).length
+      ? '<button class="btn sm" data-act="clearDemo">清除示例数据</button>'
+      : '<button class="btn sm" data-act="loadDemo">载入示例数据</button>')+
+    '</div><div class="tiny mut3 mt8">示例数据都带标记，可以一键清除，不会动你自己录入的数据。</div>');
+  return h;
+};
+
+/* =========================================================================
+   数据与备份
+   ========================================================================= */
+function usage(){
+  let chars=0, recs=0, snaps=0;
+  rawKeys().forEach(k=>{
+    const v=rawGet(k)||'';
+    chars += k.length + v.length;
+    if(k.indexOf(NS+':c:')===0) recs++;
+    if(k.indexOf(NS+':snap_')===0) snaps++;
+  });
+  return {chars:chars, kb:Math.round(chars/1024), recs:recs, snaps:snaps};
+}
+function orphans(){
+  const out={followups:0, projects:0};
+  DB.all('followups').forEach(f=>{ if(!projById(f.projectId)) out.followups++; });
+  DB.all('projects').forEach(p=>{ if(p.deptId && !byId('depts',p.deptId)) out.projects++; });
+  return out;
+}
+RENDER.data = function(){
+  const s=Settings.get(), u=usage(), o=orphans();
+  const lastExp = s.lastExport ? fmtTime(s.lastExport) : '从未导出';
+  const days = s.lastExport ? Math.abs(dayDiff(today(), ymd(new Date(s.lastExport)))) : 999;
+  let h='';
+  h+='<div class="grid g4 mb16">'+
+    '<div class="kpi"><div class="n">'+DB.count('projects')+'</div><div class="l">项目</div></div>'+
+    '<div class="kpi"><div class="n">'+DB.count('followups')+'</div><div class="l">跟进记录</div></div>'+
+    '<div class="kpi"><div class="n">'+DB.count('depts')+'</div><div class="l">科室</div></div>'+
+    '<div class="kpi"><div class="n">'+u.kb+' KB</div><div class="l">占用空间（记录 '+u.recs+' 条）</div><div class="s">快照 '+u.snaps+'/3 份</div></div>'+
+    '</div>';
+  if(USE_MEM) h+='<div class="note bad mb16"><b>当前浏览器无法持久化保存。</b>可能是隐私模式、或用了 Firefox/Safari 打开本地文件。请改用 <b>Chrome 或 Edge</b> 打开；否则关闭页面数据就没了。</div>';
+  else if(days>=7) h+='<div class="note warn mb16"><b>已经 '+days+' 天没导出备份了。</b>上次导出：'+lastExp+'。建议每周导出一次。</div>';
+  h+='<div class="grid g2 mb16" style="align-items:start">'+
+    card('备份与导出','JSON 用于恢复；Excel / CSV 用于查看和归档',
+      '<div class="row wrap" style="gap:8px">'+
+      '<button class="btn pri" data-act="exportAll">导出全量备份 JSON</button>'+
+      '<button class="btn" data-act="exportXlsx">导出 Excel 台账（5 个工作表）</button>'+
+      '<button class="btn" data-act="exportProjectsCsv">项目台账 CSV</button>'+
+      '<button class="btn" data-act="exportFollowCsv">跟进记录 CSV</button>'+
+      '</div><div class="tiny mut3 mt8">上次导出：'+lastExp+'。Excel 含「说明 / 项目台账 / 跟进记录 / 待办 / 汇报记录」；CSV 只能看，不能恢复；恢复请用 JSON。</div>')+
+    card('恢复','选择之前导出的 JSON 文件',
+      '<div class="row wrap" style="gap:8px">'+
+      '<button class="btn" data-act="importPick" data-mode="replace">覆盖恢复（清空后导入）</button>'+
+      '<button class="btn" data-act="importPick" data-mode="merge">合并导入（保留较新的记录）</button>'+
+      '</div><div class="note warn mt8"><b>覆盖恢复</b>会先清空当前全部数据；<b>合并导入</b>不会删东西，同一条记录按最后修改时间取新的。</div>'+
+      '<div class="tiny mut3 mt8">建议：导入前先点一次「导出全量备份」。</div>')+
+    '</div>';
+  const snaps=[0,1,2].map(i=>({i:i,p:lsGet(NS+':snap_'+i,null)})).filter(x=>x.p);
+  h+=card('自动快照','每次修改后 1.5 秒自动存一份，保留最近 3 份（环形覆盖）',
+    snaps.length?'<div class="tw"><table class="t"><thead><tr><th>快照</th><th>时间</th><th>数据量</th><th></th></tr></thead><tbody>'+
+      snaps.sort((a,b)=>(b.p.at||0)-(a.p.at||0)).map(x=>'<tr><td>#'+(x.i+1)+'</td><td class="small">'+esc(x.p.atText||fmtTime(x.p.at))+'</td>'+
+      '<td class="small muted">'+Object.keys(x.p.data||{}).map(c=>c+' '+x.p.data[c].length).join(' · ')+'</td>'+
+      '<td class="no-print"><button class="btn sm" data-act="restoreSnap" data-i="'+x.i+'">恢复到此快照</button></td></tr>').join('')+
+      '</tbody></table></div>':'<div class="small mut3">还没有快照。随便改一条记录就会生成。</div>',
+    '<button class="btn sm" data-act="snapNow">立即存一份</button>','mb16');
+  h+=card('数据体检','检查记录完整性',
+    '<div class="tw"><table class="t"><tbody>'+
+    [['depts','科室'],['projects','项目'],['followups','跟进记录'],['reports','汇报']].map(x=>'<tr><td>'+x[1]+'</td><td class="b">'+DB.count(x[0])+'</td></tr>').join('')+
+    '</tbody></table></div>'+
+    ((o.followups+o.projects)?'<div class="note bad mt8"><b>发现孤立数据：</b>'+
+      (o.followups?'跟进记录 '+o.followups+' 条挂在已删除项目上；':'')+
+      (o.projects?'项目 '+o.projects+' 条挂在已删除科室上；':'')+
+      '<div class="mt8"><button class="btn sm" data-act="cleanOrphans">清理孤立数据</button></div></div>'
+      :'<div class="note ok mt8">没有发现孤立数据。</div>'),'','mb16');
+  h+=card('危险操作','',
+    '<div class="row wrap" style="gap:8px">'+
+    ['followups|跟进记录','projects|项目','depts|科室','reports|汇报'].map(x=>{ const a=x.split('|');
+      return '<button class="btn sm dgr" data-act="clearColl" data-c="'+a[0]+'" data-n="'+a[1]+'">清空'+a[1]+'</button>'; }).join('')+
+    '<button class="btn sm dgr" data-act="clearAll">清空全部数据</button></div>'+
+    '<div class="note bad mt8">清空不可撤销。操作前请先导出备份；自动快照里可能有最近 3 次修改前的数据。</div>');
+  return h;
+};
+
+/* =========================================================================
+   使用说明
+   ========================================================================= */
+RENDER.help = function(){
+  return card('FDE 工作台怎么用','一句话：把「哪个科室、哪个项目、我做了什么、下一步是什么」记下来',
+    '<div class="step"><div class="no">1</div><div><b>先建项目和科室</b><div class="small muted">项目 = 一个科室里要落地的 AI 场景。写清科室、对接人和一句话目标，其他都可以先空着。</div></div></div>'+
+    '<div class="step"><div class="no">2</div><div><b>每做一件事记一条</b><div class="small muted">调研、需求、进展、问题、决策、评审、交付、培训……一条记录只写一件事，标题一句话说清。</div></div></div>'+
+    '<div class="step"><div class="no">3</div><div><b>有下一步就填上</b><div class="small muted">下一步 + 截止日期会自动进入「待办」；完成后点一下「完成」。</div></div></div>'+
+    '<div class="step"><div class="no">4</div><div><b>每周生一份周报</b><div class="small muted">「工作汇报 → 生成本周周报」，自动汇总本周记录、项目进展、问题与下周计划，可打印或导出 Word。</div></div></div>','','mb16')+
+  card('FDE 五步工作流','项目详情里可以随时推进阶段，不强制、不卡点',
+    '<div class="tw"><table class="t"><thead><tr><th>阶段</th><th>名称</th><th>这一步做什么</th><th>产出</th></tr></thead><tbody>'+
+    SIDS.map(s=>'<tr><td><span class="pill '+s.toLowerCase()+'">'+s+'</span></td><td class="nowrap"><b class="small">'+esc(STAGES[s].name)+'</b></td>'+
+      '<td class="small muted">'+esc(STAGES[s].desc)+'</td><td class="small">'+esc(STAGES[s].output)+'</td></tr>').join('')+
+    '</tbody></table></div>','','mb16')+
+  card('医院里常见的 FDE 场景','先从高频、重复、边界清楚的小场景开始',
+    '<div class="grid g2">'+
+    [['客服咨询','高频问题答复、话术草稿、转人工规则'],
+     ['术前术后宣教','个性化注意事项、复诊与用药提醒'],
+     ['随访管理','术后随访清单、异常情况提示'],
+     ['运营报表','科室周报、经营数据自动汇总'],
+     ['培训带教','新人问答、课件与考核题初稿'],
+     ['病历文书','模板化记录草稿（必须由医生审核）']]
+      .map(x=>'<div class="note"><b>'+esc(x[0])+'</b><div class="small muted mt8">'+esc(x[1])+'</div></div>').join('')+
+    '</div>','','mb16')+
+  card('医院场景的注意事项','不是流程要求，是保护你自己和患者',
+    '<div class="note bad"><b>患者隐私：</b>不要把患者姓名、手机号、身份证、病历号、面部照片等敏感信息直接输入外部 AI 工具；需要处理时先脱敏，并使用医院批准的工具。</div>'+
+    '<div class="note warn mt8"><b>医疗合规：</b>AI 生成的内容只作为草稿或参考，涉及诊断、治疗方案、疗效或功效表述的，必须由医生和医务合规科审核后才能对外使用。</div>'+
+    '<div class="note mt8"><b>记录尽量留痕：</b>重要结论写清「谁说的、依据是什么、下一步谁负责」，以后复盘和汇报都用得上。</div>','','mb16')+
+  card('常见问题','',
+    [['数据存在哪里？','存在这台电脑这个浏览器的本地存储里，不上传任何服务器。换电脑或清缓存前，用「数据与备份 → 导出全量备份 JSON」。'],
+     ['怎么和同事共享？','导出 JSON 发给同事，对方用「合并导入」并进自己的台账；工作台本身是单机的，没有账号体系。'],
+     ['为什么要有阶段？','阶段只用来让你一眼看出项目走到哪、下一步该做什么，不强制、不卡点，随时可以改。'],
+     ['记录删了怎么办？','「数据与备份」里有最近 3 份自动快照，可以恢复；越早发现越好。'],
+     ['填到一半点错了会不会白填？','不会。新建项目 / 记一条的弹窗点到空白处不会关闭；内容会自动存草稿，关掉或刷新后重新打开都能接着填。'],
+     ['能导出给院领导看吗？','「工作汇报」生成周报后，可以打印 / 另存 PDF，或导出 Word；Excel 台账用于留档。']]
+    .map(x=>'<div class="mb12"><b class="small">Q：'+esc(x[0])+'</b><div class="small muted mt8">A：'+esc(x[1])+'</div></div>').join(''));
+};
+
+/* =========================================================================
+   表单辅助
+   ========================================================================= */
+function val(id){ const el=document.getElementById(id); return el?String(el.value||'').trim():''; }
+function flagField(id){
+  const el=document.getElementById(id); if(!el) return;
+  el.style.borderColor='var(--bad)'; el.style.boxShadow='0 0 0 3px var(--badL)';
+  try{ el.focus(); if(el.scrollIntoView) el.scrollIntoView({block:'center'}); }catch(e){}
+  setTimeout(function(){ el.style.borderColor=''; el.style.boxShadow=''; }, 2600);
+}
+function openModal(t, body, foot, cls, draftKind){
+  const m=document.getElementById('modal'); if(!m) return;
+  m.className='modal '+(cls||'');
+  m.dataset.draft = draftKind || '';
+  m.dataset.draftSnap = '';
+  m.innerHTML='<div class="modal-h"><div class="modal-t">'+t+'</div><div class="modal-x" data-close>×</div></div>'+
+    '<div class="modal-b">'+body+'</div>'+(foot?'<div class="modal-f">'+foot+'</div>':'');
+  document.getElementById('mask').classList.add('on');
+}
+function closeModal(){
+  const m=document.getElementById('mask'); if(m) m.classList.remove('on');
+  const mm=document.getElementById('modal');
+  if(mm){ mm.innerHTML=''; mm.className='modal'; delete mm.dataset.draft; delete mm.dataset.draftSnap; }
+}
+function collectModalForm(){
+  const m=document.getElementById('modal'); const o={};
+  if(!m) return o;
+  [].slice.call(m.querySelectorAll('input,textarea,select')).forEach(function(el){
+    if(!el.id) return;
+    o[el.id] = (el.type==='checkbox'||el.type==='radio') ? !!el.checked : String(el.value==null?'':el.value);
+  });
+  return o;
+}
+function armModal(kind){
+  const m=document.getElementById('modal'); if(!m) return '';
+  const snap=JSON.stringify(collectModalForm());
+  m.dataset.draft=kind||''; m.dataset.draftSnap=snap;
+  return snap;
+}
+function modalChanged(){
+  const m=document.getElementById('modal');
+  if(!m || !m.dataset || !m.dataset.draftSnap) return false;
+  return JSON.stringify(collectModalForm())!==m.dataset.draftSnap;
+}
+function draftKey(kind){ return NS+':draft_'+kind; }
+function saveDraft(kind,obj){ lsSet(draftKey(kind), {at:Date.now(), data:obj}); }
+function loadDraft(kind){ const d=lsGet(draftKey(kind),null); return (d&&d.data)?d:null; }
+function clearDraft(kind){ lsDel(draftKey(kind)); }
+function applyDraft(kind, note){
+  const d=loadDraft(kind); if(!d) return false;
+  const m=document.getElementById('modal'); if(!m) return false;
+  Object.keys(d.data||{}).forEach(function(k){
+    const el=document.getElementById(k);
+    if(el && d.data[k]!=='' && d.data[k]!=null) el.value=d.data[k];
+  });
+  if(note){
+    const b=m.querySelector('.modal-b');
+    if(b) b.insertAdjacentHTML('afterbegin','<div class="note warn mb12"><b>已恢复你上次没保存的内容</b>（'+esc(fmtTime(d.at))+'）。改完点保存即可。</div>');
+  }
+  return true;
+}
+function askDiscard(kind){
+  const f=document.querySelector('#modal .modal-f');
+  if(!f || document.getElementById('askCloseBar')) return;
+  f.style.flexWrap='wrap';
+  const bar=document.createElement('div');
+  bar.id='askCloseBar';
+  bar.className='note warn';
+  bar.style.cssText='width:100%;margin-bottom:8px';
+  bar.innerHTML='<b>表单里已经填了内容，确定关闭并放弃吗？</b>'+
+    '<div class="row mt8" style="gap:6px"><button class="btn sm dgr" id="askYes">放弃并关闭</button>'+
+    '<button class="btn sm" id="askNo">继续填写</button></div>';
+  f.insertBefore(bar, f.firstChild);
+  document.getElementById('askYes').onclick=function(){ clearDraft(kind); closeModal(); };
+  document.getElementById('askNo').onclick=function(){ bar.remove(); };
+}
+function requestClose(){
+  const m=document.getElementById('modal');
+  const kind=(m&&m.dataset)?m.dataset.draft:'';
+  if(kind && modalChanged()){ askDiscard(kind); return; }
+  closeModal();
+}
+function confirmBox(title, msg, onOk, okLabel){
+  openModal(title,'<div class="note warn">'+msg+'</div>',
+    '<button class="btn" data-close>取消</button><button class="btn dgr" id="cfmOk">'+esc(okLabel||'确认')+'</button>');
+  const b=document.getElementById('cfmOk'); if(b) b.onclick=function(){ closeModal(); onOk(); };
+}
+let toastT=null;
+function toast(msg, kind){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; document.body.appendChild(el); }
+  const d=document.createElement('div');
+  d.className='tst '+(kind||''); d.textContent=msg; el.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 3200);
+}
+
+/* =========================================================================
+   动作
+   ========================================================================= */
+ACT.goProj = function(d){ if(d.id) goProj(d.id); };
+ACT.printPage = function(){ window.print(); };
+ACT.clearFilter = function(){ STATE.filterDept=STATE.filterStage=STATE.filterStatus=STATE.filterProject=STATE.filterType=''; STATE.q='';
+  const q=document.getElementById('q'); if(q) q.value=''; render(); };
+ACT.filterDeptGo = function(d){ STATE.filterDept=d.id; go('projects'); };
+
+/* ---- 跟进记录 ---- */
+ACT.quickFollow = function(d){
+  const pid = (d && d.id) || STATE.pid || STATE.filterProject || '';
+  openFollowModal(null, pid);
+};
+ACT.editFollow = function(d){ const f=DB.get('followups', d.id); if(f) openFollowModal(f, f.projectId); };
+function openFollowModal(f, pid){
+  f = f || {};
+  const isNew = !f.id;
+  const defaultOwner = f.nextOwner || (byId('projects',pid)||{}).contact || '';
+  const body =
+    '<div class="grid g2">'+
+      '<div class="fld"><div class="flb">项目 <b>*</b></div><select class="sel" id="f_proj">'+
+        (projects().length? optProjects(pid) : '<option value="">（请先新建项目）</option>')+'</select></div>'+
+      '<div class="fld"><div class="flb">日期</div><input class="inp" type="date" id="f_date" value="'+esc(f.date||today())+'"></div>'+
+    '</div>'+
+    '<div class="grid g2">'+
+      '<div class="fld"><div class="flb">类型</div><select class="sel" id="f_type">'+
+        FOLLOW_TYPES.map(t=>'<option'+(f.type===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div>'+
+      '<div class="fld"><div class="flb">记录人</div><input class="inp" id="f_by" value="'+esc(f.by||Settings.get().owner||'')+'" placeholder="你的名字"></div>'+
+    '</div>'+
+    '<div class="fld"><div class="flb">标题 <b>*</b><span class="hint">一句话说清做了什么</span></div><input class="inp" id="f_title" value="'+esc(f.title||'')+'" placeholder="如：和客服部访谈 30 分钟，确认高频问题清单"></div>'+
+    '<div class="fld"><div class="flb">内容</div><textarea class="ta" id="f_content" placeholder="具体经过、结论、数据">'+esc(f.content||'')+'</textarea></div>'+
+    '<div class="fld"><div class="flb">关键原话（选填）</div><textarea class="ta" id="f_quote" style="min-height:52px" placeholder="照抄，不要只写总结">'+esc(f.quote||'')+'</textarea></div>'+
+    '<div class="note"><b>下一步（选填）</b>：填了就会出现在「待办」里，不会丢。'+
+      '<div class="grid g2 mt8">'+
+      '<div class="fld" style="margin:0"><div class="flb">下一步动作</div><input class="inp" id="f_next" value="'+esc(f.next||'')+'"></div>'+
+      '<div class="fld" style="margin:0"><div class="flb">负责人</div><input class="inp" id="f_nextOwner" value="'+esc(defaultOwner)+'" placeholder="如：王护士长"></div>'+
+      '</div>'+
+      '<div class="fld mt8" style="margin-bottom:0"><div class="flb">截止日期</div><input class="inp" type="date" id="f_nextDue" value="'+esc(f.nextDue||'')+'"></div>'+
+    '</div>';
+  openModal(isNew?'记一条':'编辑记录', body,
+    '<button class="btn" data-close>取消</button><button class="btn pri" id="fSave">保存</button>', '', isNew?'follow':'_');
+  const b=document.getElementById('fSave');
+  if(b) b.onclick=function(){ saveFollow(f.id); };
+  if(isNew) applyDraft('follow', true);
+  armModal(isNew?'follow':'_');
+}
+ACT.saveFollow = function(){ saveFollow(); };
+function saveFollow(fid){
+  const pid=val('f_proj'), title=val('f_title');
+  if(!pid){ toast('请先选择项目（还没有项目就先建一个）','bad'); flagField('f_proj'); return; }
+  if(!title){ toast('请填写标题','bad'); flagField('f_title'); return; }
+  const o={projectId:pid, date:val('f_date')||today(), type:val('f_type')||'进展',
+    by:val('f_by'), title:title, content:val('f_content'), quote:val('f_quote'),
+    next:val('f_next'), nextOwner:val('f_nextOwner'), nextDue:val('f_nextDue')};
+  if(fid){ const cur=DB.get('followups',fid); o.nextSt=cur?cur.nextSt:'open'; DB.patch('followups',fid,o); toast('已更新','ok'); }
+  else { o.nextSt='open'; DB.put('followups',o); toast('已记录','ok'); }
+  closeModal(); clearDraft('follow'); render();
+}
+ACT.delFollow = function(d){
+  const f=DB.get('followups',d.id); if(!f) return;
+  confirmBox('删除这条记录', esc(f.title||'（无标题）')+'<br>删除后可从自动快照恢复，但越快越好。', function(){
+    DB.del('followups',d.id); toast('已删除','ok'); render(); },'删除');
+};
+ACT.toggleNext = function(d){
+  const f=DB.get('followups',d.id); if(!f) return;
+  DB.patch('followups',f.id,{nextSt: f.nextSt==='done'?'open':'done'});
+  toast(f.nextSt==='done'?'已标记未完成':'下一步已完成','ok'); render();
+};
+
+/* ---- 项目 ---- */
+ACT.newProject = function(d){ openProjectModal(null, (d&&d.id)||STATE.filterDept||''); };
+ACT.editProject = function(d){ const p=projById(d.id); if(p) openProjectModal(p, p.deptId); };
+function nextCode(){ let n=DB.count('projects')+1, code='FDE-'+String(n).padStart(3,'0');
+  const codes=DB.all('projects').map(p=>p.code); while(codes.indexOf(code)>=0){ n++; code='FDE-'+String(n).padStart(3,'0'); } return code; }
+function openProjectModal(p, deptId){
+  p = p || {}; const isNew=!p.id;
+  const body=
+    '<div class="grid g2">'+
+      '<div class="fld"><div class="flb">项目编号</div><input class="inp" id="p_code" value="'+esc(p.code||nextCode())+'"></div>'+
+      '<div class="fld"><div class="flb">所属科室 <b>*</b></div><select class="sel" id="p_dept">'+optDepts(p.deptId||deptId)+'</select></div>'+
+    '</div>'+
+    '<div class="fld"><div class="flb">项目名称 <b>*</b></div><input class="inp" id="p_name" value="'+esc(p.name||'')+'" placeholder="如：客服咨询高频问题助手"></div>'+
+    '<div class="grid g3">'+
+      '<div class="fld"><div class="flb">对接人</div><input class="inp" id="p_contact" value="'+esc(p.contact||'')+'" placeholder="如：王护士长"></div>'+
+      '<div class="fld"><div class="flb">优先级</div><select class="sel" id="p_priority">'+PRIORITY.map(x=>'<option'+( (p.priority||'P2')===x?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+      '<div class="fld"><div class="flb">状态</div><select class="sel" id="p_status">'+P_STATUS.map(s=>'<option'+(p.status===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>'+
+    '</div>'+
+    '<div class="grid g2">'+
+      '<div class="fld"><div class="flb">当前阶段</div><select class="sel" id="p_stage"><option value=""'+(!p.stage?' selected':'')+'>未进入阶段</option>'+
+        SIDS.map(s=>'<option value="'+s+'"'+(p.stage===s?' selected':'')+'>'+s+' '+esc(STAGES[s].name)+'</option>').join('')+'</select></div>'+
+      '<div class="fld"><div class="flb">计划完成</div><input class="inp" type="date" id="p_planEnd" value="'+esc(p.planEnd||'')+'"></div>'+
+    '</div>'+
+    '<div class="fld"><div class="flb">目标<span class="hint">一句话：这个项目要让什么业务结果发生变化</span></div><input class="inp" id="p_goal" value="'+esc(p.goal||'')+'" placeholder="如：把常见咨询的回复准备时间从 8 分钟降到 3 分钟"></div>'+
+    '<div class="fld"><div class="flb">验收指标（选填）</div><input class="inp" id="p_metric" value="'+esc(p.metric||'')+'" placeholder="如：准备时间 ≤3 分钟；一次通过率 ≥80%"></div>'+
+    '<div class="fld"><div class="flb">备注</div><textarea class="ta" id="p_note" style="min-height:56px">'+esc(p.note||'')+'</textarea></div>';
+  openModal(isNew?'新建项目':'编辑项目', body,
+    '<button class="btn" data-close>取消</button>'+(isNew?'':'<button class="btn dgr" id="pDel">删除</button>')+
+    '<button class="btn pri" id="pSave">保存</button>','wide', isNew?'project':'_');
+  if(isNew) applyDraft('project', true);
+  armModal(isNew?'project':'_');
+  const b=document.getElementById('pSave'); if(b) b.onclick=function(){ saveProject(p.id); };
+  const dd=document.getElementById('pDel'); if(dd) dd.onclick=function(){ ACT.delProject({id:p.id}); };
+}
+ACT.saveProject = function(){ saveProject(); };
+function saveProject(id){
+  const name=val('p_name');
+  if(!name){ toast('请填写项目名称','bad'); flagField('p_name'); return; }
+  if(!val('p_dept')){ toast('请选择所属科室','bad'); flagField('p_dept'); return; }
+  const o={ code:val('p_code'), name:name, deptId:val('p_dept'), contact:val('p_contact'),
+    priority:val('p_priority')||'P2', status:val('p_status')||'未启动', stage:val('p_stage'),
+    planEnd:val('p_planEnd'), goal:val('p_goal'), metric:val('p_metric'), note:val('p_note') };
+  closeModal(); clearDraft('project');
+  if(id){ DB.patch('projects',id,o); toast('已保存','ok'); render(); }
+  else { o.createdAt=today(); const np=DB.put('projects',o); toast('项目已创建，接着记第一条','ok'); goProj(np.id); }
+}
+ACT.delProject = function(d){
+  const p=projById(d.id); if(!p) return;
+  const fs=followOf(p.id).length;
+  confirmBox('删除项目', '将删除「'+esc(p.name)+'」，以及它的 '+fs+' 条跟进记录。<br>此操作不可撤销。', function(){
+    followOf(p.id).forEach(f=>DB.del('followups',f.id));
+    DB.del('projects',p.id); toast('已删除','ok'); closeModal(); go('projects');
+  },'删除');
+};
+ACT.advanceStage = function(d){
+  const p=projById(d.id); if(!p) return;
+  const idx=SIDS.indexOf(p.stage);
+  if(idx<0){
+    DB.patch('projects',p.id,{stage:'S1', status:p.status==='未启动'?'进行中':p.status});
+    toast('已进入 S1 发现需求','ok'); render(); return;
+  }
+  const nx=nextStage(p.stage);
+  if(!nx){
+    confirmBox('完成项目', '「'+esc(p.name)+'」已经走到 S5。标记为已完成？', function(){
+      DB.patch('projects',p.id,{status:'已完成', actualEnd:today()});
+      toast('项目已完成','ok'); render(); },'标记完成');
+    return;
+  }
+  confirmBox('推进到 '+nx, '「'+esc(p.name)+'」从 '+p.stage+' 推进到 <b>'+nx+' '+esc(STAGES[nx].name)+'</b>？<br><span class="tiny">阶段只用来标记进度，不强制卡点。</span>',
+    function(){ DB.patch('projects',p.id,{stage:nx, status:p.status==='未启动'?'进行中':p.status}); toast('已推进到 '+nx,'ok'); render(); },'推进');
+};
+
+/* ---- 科室 ---- */
+ACT.newDept = function(){ openDeptModal(null); };
+ACT.editDept = function(d){ openDeptModal(byId('depts',d.id)); };
+function openDeptModal(x){
+  x=x||{}; const isNew=!x.id;
+  const body='<div class="fld"><div class="flb">科室名称 <b>*</b></div><input class="inp" id="d_name" value="'+esc(x.name||'')+'"></div>'+
+    '<div class="fld"><div class="flb">说明</div><input class="inp" id="d_note" value="'+esc(x.note||'')+'" placeholder="如：手术类项目、术后随访"></div>';
+  openModal(isNew?'新建科室':'编辑科室', body,
+    '<button class="btn" data-close>取消</button><button class="btn pri" id="dSave">保存</button>','','_');
+  armModal('_');
+  const b=document.getElementById('dSave');
+  if(b) b.onclick=function(){
+    const name=val('d_name'); if(!name){ toast('请填写科室名称','bad'); flagField('d_name'); return; }
+    const o={name:name, note:val('d_note')};
+    if(x.id) DB.patch('depts',x.id,o); else DB.put('depts',o);
+    closeModal(); toast('已保存','ok'); render();
+  };
+}
+ACT.delDept = function(d){
+  const x=byId('depts',d.id); if(!x) return;
+  const n=DB.find('projects',p=>p.deptId===x.id).length;
+  confirmBox('删除科室','「'+esc(x.name)+'」下有 '+n+' 个项目。删除科室不会删项目，但它们会变成「未指定科室」。',function(){
+    DB.del('depts',x.id); closeModal(); toast('已删除','ok'); render(); },'删除');
+};
+
+/* ---- 汇报 ---- */
+ACT.openReport = function(d){ STATE.rid=d.id; go('report'); };
+ACT.newReport = function(){ openReportModal(null); };
+ACT.editReport = function(d){ const r=DB.get('reports',d.id); if(r) openReportModal(r); };
+function reportPrefill(from, to){
+  const fs = allFollows().filter(f=>(f.date||'')>=from && (f.date||'')<=to);
+  return {
+    summary: fs.length? fs.map(f=>'· '+fmtDate(f.date)+'　'+(projById(f.projectId)?projLabel(projById(f.projectId)):'项目已删除')+'：'+(f.title||'')).join('\n') : '',
+    issues: fs.filter(f=>f.type==='问题').map(f=>'· '+(projById(f.projectId)?projLabel(projById(f.projectId)):'')+'：'+(f.title||'')+(f.content?'（'+f.content+'）':'')).join('\n') || '',
+    next: allTodos().slice(0,10).map(t=>'· '+t.f.next+(t.due?'（'+fmtDate(t.due)+'）':'')).join('\n') || ''
+  };
+}
+function openReportModal(rep){
+  rep = rep || {};
+  const isNew=!rep.id;
+  const from = rep.periodStart || mondayOf(today());
+  const to = rep.periodEnd || today();
+  if(isNew){
+    const pre = reportPrefill(from, to);
+    rep = Object.assign({}, rep, {
+      date: today(), reporter: Settings.get().owner||'', toWhom:'',
+      periodStart:from, periodEnd:to, summary:pre.summary, issues:pre.issues, next:pre.next, need:''
+    });
+  }
+  const body=
+    '<div class="grid g3">'+
+      '<div class="fld"><div class="flb">报告日期</div><input class="inp" type="date" id="rp_date" value="'+esc(rep.date||today())+'"></div>'+
+      '<div class="fld"><div class="flb">周期起</div><input class="inp" type="date" id="rp_ps" value="'+esc(rep.periodStart||from)+'"></div>'+
+      '<div class="fld"><div class="flb">周期止</div><input class="inp" type="date" id="rp_pe" value="'+esc(rep.periodEnd||to)+'"></div>'+
+    '</div>'+
+    '<div class="row" style="justify-content:flex-end;margin:-2px 0 10px"><button class="btn sm" id="rpRefresh">按当前周期重新汇总</button></div>'+
+    '<div class="grid g2">'+
+      '<div class="fld"><div class="flb">汇报对象</div><input class="inp" id="rp_to" value="'+esc(rep.toWhom||'')+'" placeholder="如：院领导 / 科主任"></div>'+
+      '<div class="fld"><div class="flb">汇报人</div><input class="inp" id="rp_reporter" value="'+esc(rep.reporter||'')+'"></div>'+
+    '</div>'+
+    '<div class="fld"><div class="flb">本周总结<span class="hint">已按本周记录自动预填，可直接改</span></div><textarea class="ta" id="rp_summary" style="min-height:110px">'+esc(rep.summary||'')+'</textarea></div>'+
+    '<div class="fld"><div class="flb">问题与风险<span class="hint">已自动带出本周的「问题」记录</span></div><textarea class="ta" id="rp_issues" style="min-height:72px">'+esc(rep.issues||'')+'</textarea></div>'+
+    '<div class="fld"><div class="flb">下周计划<span class="hint">已按未完成待办预填</span></div><textarea class="ta" id="rp_next" style="min-height:80px">'+esc(rep.next||'')+'</textarea></div>'+
+    '<div class="fld"><div class="flb">需要支持与决策</div><textarea class="ta" id="rp_need" style="min-height:58px">'+esc(rep.need||'')+'</textarea></div>';
+  openModal(isNew?'生成本周周报':'修改汇报', body,
+    '<button class="btn" data-close>取消</button><button class="btn pri" id="rpSave">保存并查看</button>','wide','_');
+  armModal('_');
+  const rb=document.getElementById('rpRefresh');
+  if(rb) rb.onclick=function(){
+    const pre=reportPrefill(val('rp_ps'), val('rp_pe'));
+    document.getElementById('rp_summary').value=pre.summary;
+    document.getElementById('rp_issues').value=pre.issues;
+    document.getElementById('rp_next').value=pre.next;
+    toast('已按当前周期重新汇总','ok');
+  };
+  const b=document.getElementById('rpSave'); if(b) b.onclick=function(){ saveReport(rep.id); };
+}
+function saveReport(id){
+  const from=val('rp_ps'), to=val('rp_pe');
+  if(!from || !to){ toast('请填写完整的汇报周期','bad'); flagField('rp_ps'); return; }
+  if(from > to){ toast('汇报周期的开始日期不能晚于结束日期','bad'); flagField('rp_pe'); return; }
+  const fs = allFollows().filter(f=>(f.date||'')>=from && (f.date||'')<=to);
+  const items = fs.map(f=>({date:f.date, project:projById(f.projectId)?projLabel(projById(f.projectId)):'项目已删除',
+    type:f.type||'', title:f.title||'', by:f.by||''}));
+  const pids=[]; fs.forEach(f=>{ if(pids.indexOf(f.projectId)<0) pids.push(f.projectId); });
+  const pRows=pids.map(pid=>{ const p=projById(pid); return p?{project:projLabel(p), dept:deptName(p.deptId),
+    stage:p.stage?(p.stage+' '+STAGES[p.stage].name):'未进入阶段', status:p.status||''}:null; }).filter(Boolean);
+  const o={ kind:'周报', date:val('rp_date')||today(), periodStart:from, periodEnd:to,
+    toWhom:val('rp_to'), reporter:val('rp_reporter'), summary:val('rp_summary'), issues:val('rp_issues'),
+    next:val('rp_next'), need:val('rp_need'), items:items, projectRows:pRows, createdAt:Date.now() };
+  let rec;
+  if(id){ DB.patch('reports',id,o); rec=DB.get('reports',id); }
+  else { rec=DB.put('reports',o); }
+  closeModal(); toast(id?'汇报已更新':'周报已生成，可直接导出 Word','ok');
+  STATE.rid=rec.id; go('report', false);
+}
+ACT.delReport = function(d){
+  const r=DB.get('reports',d.id); if(!r) return;
+  confirmBox('删除汇报','将删除「'+fmtDate(r.date)+' 的周报」。<br>删除后可从自动快照恢复。', function(){
+    DB.del('reports',d.id);
+    if(STATE.rid===d.id){ STATE.rid=''; toast('已删除','ok'); go('reports'); }
+    else { toast('已删除','ok'); render(); }
+  },'删除');
+};
+ACT.exportReportDocx = function(d){
+  const rep=DB.get('reports',d.id);
+  if(!rep){ toast('报告不存在','bad'); return; }
+  try{
+    const bytes=buildDocx(reportModel(rep));
+    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='FDE工作汇报_'+fmtDate(rep.date)+'.docx';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+    toast('已导出 Word，可直接发给领导','ok');
+  }catch(e){ toast('导出 Word 失败：'+e.message,'bad'); }
+};
+
+/* ---- 设置 / 备份 / 恢复 ---- */
+ACT.saveSettings = function(){
+  Settings.patch({owner:val('st_owner'), role:val('st_role')});
+  toast('已保存','ok'); render();
+};
+ACT.exportXlsx = function(){
+  try{
+    const bytes = buildXlsx(workbookSheets());
+    const blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'FDE工作台_台账_'+today()+'.xlsx';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 400);
+    toast('已导出 Excel 台账（5 个工作表）','ok');
+  }catch(e){ toast('导出 Excel 失败：'+e.message,'bad'); }
+};
+ACT.exportAll = function(){
+  const pack=packAll();
+  const name='FDE工作台_备份_'+today()+'.json';
+  if(download(name, JSON.stringify(pack,null,1))){
+    Settings.patch({lastExport:Date.now()});
+    toast('已导出备份：'+name,'ok'); render();
+  }
+};
+ACT.snapNow = function(){ snapshot(); toast('快照已保存','ok'); render(); };
+ACT.restoreSnap = function(d){
+  const p=lsGet(NS+':snap_'+d.i,null); if(!p){ toast('该快照为空','warn'); return; }
+  confirmBox('恢复快照','将用 <b>'+esc(p.atText||fmtTime(p.at))+'</b> 的数据覆盖当前全部数据。<br>当前数据会先自动存一份快照。',
+    function(){ snapshot(); const r=applyPack(p,'replace'); toast('已恢复 '+r.n+' 条记录','ok'); render(); },'恢复');
+};
+ACT.importPick = function(d){
+  const mode = d.mode==='merge' ? 'merge' : 'replace';
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+  inp.onchange=function(){
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    const fr=new FileReader();
+    fr.onload=function(){
+      let pack=null;
+      try{ pack=JSON.parse(fr.result); }catch(e){ toast('文件无法解析：'+e.message,'bad'); return; }
+      let cnt=0; Object.keys(pack.data||{}).forEach(c=>cnt+=(pack.data[c]||[]).length);
+      confirmBox(mode==='replace'?'覆盖恢复':'合并导入',
+        (mode==='replace'?'将<b>清空当前全部数据</b>，再导入备份中的 ':'将把备份中的 ')+'<b>'+cnt+' 条记录</b>'+
+        (mode==='replace'?'。':'并入当前数据（同一条按最后修改时间取新的）。')+
+        '<br>备份时间：'+esc(pack.atText||fmtTime(pack.at))+
+        (mode==='replace'?'<div class="mt8">建议先取消，导出一次当前数据再恢复。</div>':''),
+        function(){
+          try{
+            if(mode==='replace') snapshot();
+            const r=applyPack(pack,mode);
+            toast('已导入 '+r.n+' 条记录'+(r.merged?'，跳过较旧的 '+r.merged+' 条':'')+'','ok');
+            render();
+          }catch(e){ toast('导入失败：'+e.message,'bad'); }
+        }, mode==='replace'?'确认覆盖恢复':'确认合并导入');
+    };
+    fr.readAsText(f);
+  };
+  inp.click();
+};
+ACT.cleanOrphans = function(){
+  let n=0;
+  DB.all('followups').forEach(f=>{ if(!projById(f.projectId)){ DB.del('followups',f.id); n++; } });
+  DB.all('projects').forEach(p=>{ if(p.deptId&&!byId('depts',p.deptId)){ DB.patch('projects',p.id,{deptId:''}); n++; } });
+  toast('已清理 '+n+' 条','ok'); render();
+};
+ACT.clearColl = function(d){
+  confirmBox('清空'+d.n,'将删除全部「'+d.n+'」记录，不可撤销。<br>建议先导出备份。',
+    function(){ DB.clear(d.c); toast('已清空'+d.n,'ok'); render(); },'清空');
+};
+ACT.clearAll = function(){
+  confirmBox('清空全部数据','将删除所有科室、项目、跟进记录和汇报。<br><b>不可撤销。</b>',function(){
+    snapshot();
+    COLLS.forEach(c=>DB.clear(c));
+    lsDel(NS+':settings');
+    lsDel(NS+':meta');
+    ['project','follow'].forEach(function(k){ clearDraft(k); });
+    toast('已清空，即将重新载入','ok');
+    setTimeout(function(){ location.reload(); }, 700);
+  },'全部清空');
+};
+ACT.exportProjectsCsv = function(){
+  const rows=projects().map(p=>{ const d=projDerived(p);
+    return {编号:p.code||'',项目名称:p.name,科室:deptName(p.deptId),对接人:p.contact||'',优先级:p.priority||'',
+      阶段:p.stage||'',状态:p.status||'',目标:p.goal||'',验收指标:p.metric||'',计划完成:p.planEnd||'',
+      最近记录:d.last?d.last.date:'',跟进条数:d.follows,未完成待办:d.open,逾期:d.overdue?'是':''}; });
+  if(!rows.length){ toast('没有项目','warn'); return; }
+  download('FDE项目台账_'+today()+'.csv', csv(rows,Object.keys(rows[0])), 'text/csv');
+  toast('已导出项目台账 CSV','ok');
+};
+ACT.exportFollowCsv = function(){
+  const rows=allFollows().map(f=>{ const p=projById(f.projectId);
+    return {日期:f.date||'',类型:f.type||'',科室:p?deptName(p.deptId):'',项目:p?projLabel(p):'（已删除）',
+      记录人:f.by||'',标题:f.title||'',内容:f.content||'',关键原话:f.quote||'',下一步:f.next||'',
+      下一步负责人:f.nextOwner||'',截止:f.nextDue||'',下一步状态:f.nextSt==='done'?'已完成':'未完成'}; });
+  if(!rows.length){ toast('没有记录','warn'); return; }
+  download('FDE跟进记录_'+today()+'.csv', csv(rows,Object.keys(rows[0])), 'text/csv');
+  toast('已导出跟进记录 CSV','ok');
+};
+
+/* ---- 示例数据 ---- */
+ACT.loadDemo = function(){
+  confirmBox('载入示例数据','会新建 3 个项目和若干条记录，用来演示工作台怎么用。<br>这些数据都带「示例」标记，可一键清除。',function(){
+    const D = function(n){ const m=DB.all('depts').filter(function(d){ return d.name.indexOf(n)>=0; })[0]; return m?m.id:''; };
+    const A = DB.put('projects',{code:'FDE-001', name:'客服咨询高频问题助手', deptId:D('客服'), contact:'王咨询', priority:'P0',
+      stage:'S3', status:'进行中', planStart:addDays(today(),-8), planEnd:addDays(today(),12),
+      goal:'把常见咨询的回复准备时间从 8 分钟降到 3 分钟', metric:'准备时间 ≤3 分钟；一次通过率 ≥80%',
+      note:'先做术前准备、术后注意事项、价格政策三类高频问题。', _demo:1});
+    const B = DB.put('projects',{code:'FDE-002', name:'术后护理随访提醒', deptId:D('护理'), contact:'李护士长', priority:'P1',
+      stage:'S2', status:'进行中', planStart:addDays(today(),-6), planEnd:addDays(today(),20),
+      goal:'术后 7 天随访不漏人，每天自动生成随访清单', metric:'随访完成率 ≥95%', note:'', _demo:1});
+    const C = DB.put('projects',{code:'FDE-003', name:'科室周报自动汇总', deptId:D('运营'), contact:'王运营', priority:'P2',
+      stage:'S1', status:'未启动', planStart:today(), planEnd:addDays(today(),30),
+      goal:'每周一上午自动生成各科室运营周报', metric:'汇总时间从 2 小时降到 20 分钟', note:'', _demo:1});
+    const F=[
+      [A.id,'调研',addDays(today(),-8),'王咨询','与客服咨询部访谈：咨询每天都卡在哪','每天约 80 条咨询，重复问题集中在术前准备、术后注意事项和价格政策；回复一条平均要 8 分钟。','「同样的问题一天要回答几十遍，新人上手更慢。」','整理 30 条高频问题清单',addDays(today(),-6)],
+      [A.id,'交付',addDays(today(),-5),'我','高频问题清单 v1 整理完成','共 32 条，按术前/术后/价格/流程分类，已发客服主管确认。','','确认清单是否完整',addDays(today(),-3)],
+      [A.id,'问题',addDays(today(),-3),'王咨询','价格政策经常变，知识库容易过期','活动价格每月调整，客服需要反复确认；如果直接写进提示词，过期后容易答错。','','确认价格政策以哪个系统为准',addDays(today(),2)],
+      [A.id,'进展',addDays(today(),-2),'我','提示词 v0.2 完成，进入小范围试用','先覆盖术前准备和术后注意事项两类，价格类问题暂时全部转人工。','','收集 3 天试用反馈',addDays(today(),3)],
+      [B.id,'调研',addDays(today(),-6),'李护士长','与护理部确认随访节点','术后 1 天、3 天、7 天各一次；目前靠护士手工翻记录，容易漏。','「忙起来就忘了，尤其是周五手术的客人。」','画出随访节点和责任人',addDays(today(),-4)],
+      [B.id,'决策',addDays(today(),-4),'李护士长','先做提醒清单，不自动发消息','患者沟通仍由护士完成，AI 只负责每天生成待随访清单和话术提示。','','等信息科确认数据导出方式',addDays(today(),2)],
+      [C.id,'需求',addDays(today(),-2),'王运营','运营部提出周报汇总需求','各科室数据分散在 Excel 和系统里，每周一人工汇总约 2 小时。','','先看一版现有周报模板',addDays(today(),5)]
+    ];
+    F.forEach(function(f){ DB.put('followups',{projectId:f[0], type:f[1], date:f[2], by:f[3], title:f[4], content:f[5], quote:f[6],
+      next:f[7], nextOwner:f[3], nextDue:f[8], nextSt:'open', _demo:1}); });
+    toast('示例数据已载入','ok'); STATE.pid=A.id; go('dash'); render();
+  },'载入');
+};
+ACT.clearDemo = function(){
+  confirmBox('清除示例数据','将删除所有带「示例」标记的记录。你自己录入的数据不受影响。',function(){
+    ['projects','followups','reports'].forEach(c=>{
+      DB.all(c).forEach(r=>{ if(r._demo) DB.del(c,r.id); });
+    });
+    toast('示例数据已清除','ok'); go('dash'); render();
+  },'清除');
+};
+
+/* ---- 筛选 ---- */
+CHANGE.fDept = function(el){ STATE.filterDept=el.value; render(); };
+CHANGE.fStage = function(el){ STATE.filterStage=el.value; render(); };
+CHANGE.fStatus = function(el){ STATE.filterStatus=el.value; render(); };
+CHANGE.fProject = function(el){ STATE.filterProject=el.value; render(); };
+CHANGE.fType = function(el){ STATE.filterType=el.value; render(); };
+CHANGE.todoBy = function(el){ STATE.todoBy=el.value; render(); };
+
+/* =========================================================================
+   渲染绑定 / 启动
+   ========================================================================= */
+const NARROW = 900;
+function isNarrow(){ return (window.innerWidth||9999) <= NARROW; }
+function drawerOpen(){ const s=document.getElementById('side'); return !!(s && s.classList.contains('on')); }
+function closeDrawer(){
+  const s=document.getElementById('side'); if(s) s.classList.remove('on');
+  const b=document.getElementById('backdrop'); if(b) b.classList.remove('on');
+}
+function applySide(){
+  const app=document.getElementById('app'), side=document.getElementById('side'), bd=document.getElementById('backdrop');
+  if(!app||!side) return;
+  if(isNarrow()){
+    app.classList.remove('side-hidden');
+    if(bd) bd.classList.toggle('on', side.classList.contains('on'));
+  } else {
+    closeDrawer();
+    app.classList.toggle('side-hidden', !!Settings.get().sideHidden);
+  }
+}
+function toggleSide(){
+  const app=document.getElementById('app'), side=document.getElementById('side');
+  if(!app||!side) return;
+  if(isNarrow()){
+    const on=side.classList.toggle('on');
+    const bd=document.getElementById('backdrop'); if(bd) bd.classList.toggle('on', on);
+  } else {
+    const hidden=app.classList.toggle('side-hidden');
+    Settings.patch({sideHidden:hidden});
+    toast(hidden?'侧栏已收起，再点 ☰ 展开':'侧栏已展开','ok');
+  }
+}
+function bindView(root){
+  root.querySelectorAll('[data-change]').forEach(function(el){
+    el.onchange=function(){ const fn=CHANGE[el.dataset.change]; if(fn) fn(el); };
+  });
+}
+function runAct(el){
+  const fn=ACT[el.dataset.act];
+  if(fn) fn(el.dataset, el); else toast('该功能未实现：'+el.dataset.act,'warn');
+}
+function bindChrome(){
+  document.addEventListener('click', function(e){
+    const t=e.target;
+    if(t && t.id==='backdrop'){ closeDrawer(); return; }
+    if(t && t.id==='mask'){
+      const m=document.getElementById('modal');
+      if(m && m.dataset && m.dataset.draft){ toast('表单不会因为点到空白处关闭；要放弃请点右上角 ✕','warn'); return; }
+      closeModal(); return;
+    }
+    const el = (t && t.closest) ? t.closest('[data-close],[data-act],[data-go]') : null;
+    if(!el) return;
+    if(el.hasAttribute && el.hasAttribute('data-close')){ requestClose(); return; }
+    if(el.dataset && el.dataset.act){ runAct(el); return; }
+    if(el.dataset && el.dataset.go){ go(el.dataset.go); closeDrawer(); return; }
+  });
+  let draftT=null;
+  function touchDraft(){
+    const m=document.getElementById('modal');
+    if(!m || !m.dataset) return;
+    const kind=m.dataset.draft;
+    if(!kind || kind==='_') return;
+    clearTimeout(draftT);
+    draftT=setTimeout(function(){
+      /* 关窗后草稿定时器可能才触发：确认弹窗还开着，避免把空表单存成草稿 */
+      const mm=document.getElementById('modal');
+      if(!mm || !mm.dataset || !mm.dataset.draft || mm.dataset.draft==='_') return;
+      saveDraft(kind, collectModalForm());
+    }, 350);
+  }
+  document.addEventListener('input', touchDraft, true);
+  document.addEventListener('change', touchDraft, true);
+  const mb=document.getElementById('menuBtn');
+  if(mb) mb.onclick=toggleSide;
+  let rszT=null;
+  window.addEventListener('resize', function(){ clearTimeout(rszT); rszT=setTimeout(applySide,120); });
+  const q=document.getElementById('q');
+  if(q){
+    let t=null;
+    q.oninput=function(){
+      clearTimeout(t);
+      t=setTimeout(function(){
+        STATE.q=q.value.trim();
+        if(STATE.q){
+          if(CUR==='projects'||CUR==='follow') render(); else go('projects',false);
+        } else { render(); }
+      },300);
+    };
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      const mk=document.getElementById('mask');
+      if(mk && mk.classList.contains('on')) requestClose(); else closeDrawer();
+    }
+    if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); ACT.quickFollow({}); }
+  });
+}
+function nextStage(s){ const i=SIDS.indexOf(s); return i>=0 && i<SIDS.length-1 ? SIDS[i+1] : null; }
+function boot(){
+  bootData();
+  bindChrome();
+  applySide();
+  go('dash', false);
+  if(USE_MEM) toast('当前浏览器无法持久化保存，请改用 Chrome/Edge 打开','warn');
+}
+if(typeof document!=='undefined' && document.getElementById) boot();
+if(typeof module!=='undefined' && module.exports){
+  module.exports={DB:DB, STAGES:STAGES, SIDS:SIDS, packAll:packAll, applyPack:applyPack,
+    uid:uid, Settings:Settings, bootData:bootData, allTodos:allTodos,
+    projDerived:projDerived, nextStage:nextStage, today:today, addDays:addDays, mondayOf:mondayOf, ymd:ymd,
+    RENDER:RENDER, ACT:ACT, CHANGE:CHANGE, STATE:STATE, VIEWS:VIEWS, VIEW_MAP:VIEW_MAP, go:go, render:render,
+    depts:depts, projects:projects, allFollows:allFollows, followOf:followOf, projById:projById,
+    buildXlsx:buildXlsx, workbookSheets:workbookSheets, sheetXml:sheetXml, zipStore:zipStore, u8s:u8s, xesc:xesc,
+    csv:csv, reportModel:reportModel, renderReportHtml:renderReportHtml, buildDocx:buildDocx,
+    P_STATUS:P_STATUS, PRIORITY:PRIORITY, FOLLOW_TYPES:FOLLOW_TYPES, orphans:orphans, usage:usage, EXTRA_VIEWS:EXTRA_VIEWS};
+}
+
+})();
+</script>
+</body>
+</html>

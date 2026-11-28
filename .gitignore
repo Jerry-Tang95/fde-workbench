@@ -1,0 +1,9 @@
+# 测试临时产物
+03_测试/_out/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
