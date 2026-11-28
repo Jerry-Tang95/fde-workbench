@@ -13,6 +13,14 @@
 - 主链路：**科室 → 项目 → 跟进记录 → 待办 → 周报**
 - 用户诉求：**流程一定要简单，主要方便随手记录。** 不要设计成重型管理系统
 
+### 部署说明
+
+- GitHub 仓库：`Jerry-Tang95/fde-workbench`
+- 在线地址：<https://jerry-tang95.github.io/fde-workbench/>
+- `.github/workflows/pages.yml` 在推送到 `main` 时自动把 `01_产品/FDE工作台.html` 发布为 GitHub Pages 首页
+- **GitHub Pages 只托管静态文件，不提供数据库**：网页记录仍然只存在访问者当前浏览器 localStorage，不会同步到 GitHub 或其他设备
+- 需要多人/多设备共享时，另做后端与权限/合规方案，不能靠 GitHub Pages 本身实现
+
 ### 设计取舍（不要改回去）
 
 - 阶段只是进度标记（S1–S5），**不设硬闸口**、不阻断推进
