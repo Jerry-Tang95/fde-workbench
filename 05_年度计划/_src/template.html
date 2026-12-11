@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="唐君亮 · 2027 年度工作计划 · 把 AI 变成日常">
+<title>2027 年度工作计划 · 把 AI 变成日常</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<svg id="icons" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-lead" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h8A2.5 2.5 0 0 1 17 5.5v5A2.5 2.5 0 0 1 14.5 13H10l-4 3v-3.2A2.5 2.5 0 0 1 4 10.5z"/><circle cx="18.5" cy="15.5" r="3.5"/><path d="M18.5 13.8v3.4M16.8 15.5h3.4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h9A2.5 2.5 0 0 1 17 6.5v5a2.5 2.5 0 0 1-2.5 2.5H8l-4 3v-3.4A2.5 2.5 0 0 1 3 11.5z"/><path d="M17 10h1.5A2.5 2.5 0 0 1 21 12.5v4a2.5 2.5 0 0 1-2.5 2.5H17v2l-3-2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l1.7 5.4 5.4 1.7-5.4 1.7L12 16.7l-1.7-5.4-5.4-1.7 5.4-1.7z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8zM5 15l.6 1.7L7.3 17.3l-1.7.6L5 19.6l-.6-1.7-1.7-.6 1.7-.6z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="2.6"/><path d="M5 5v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5M5 11v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 6h10M6.5 8l4.5 8M17.5 8L13 16"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h12A1.5 1.5 0 0 1 19.5 5v14A1.5 1.5 0 0 1 18 20.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.6-1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.5-7 9-4.1-1.5-7-4.8-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.5c2.2.2 3.7 1.7 4 4.5"/></symbol>
+</svg>
+
+<div id="stageWrap">
+<div id="stage">
+
+  <!-- ============ 00 COVER ============ -->
+  <section class="scene scene-cover is-active" data-scene="0" data-name="封面">
+    <div class="cover-top">
+      <div class="brandmark">
+        <span class="brand-dot"></span>
+        <span>TANG JUNLIANG / 2027 PLAN</span>
+      </div>
+      <div class="cover-date mono">2026.12 · GUANGZHOU</div>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-copy">
+        <div class="eyebrow" data-reveal data-delay="0"><span class="pulse-dot"></span>2027 ANNUAL WORK PLAN · 广州广大整形医院 · 信息部</div>
+        <h1 class="cover-title" id="coverTitle" data-reveal data-delay="1">把 AI 变成日常</h1>
+        <div class="cover-sub" data-reveal data-delay="2">从个人工具，到组织能力</div>
+        <p class="cover-desc" data-reveal data-delay="3">2027 年度工作计划 · AI 应用与流程自动化 / 数据运营与三方渠道 / IT 运维与系统建设 / FDE 机制与团队</p>
+        <div class="cover-meta" data-reveal data-delay="4">
+          <span>汇报人 · 唐君亮</span><i></i><span>12 年 IT · 8 年医美</span><i></i><span>依据 · 个人履历 / GitHub 仓库 / FDE 工作台</span>
+        </div>
+      </div>
+
+      <div class="cover-visual" data-reveal data-delay="2" aria-hidden="true">
+        <div class="orbit-wrap" id="coverOrbit">
+          <svg class="orbit-svg" viewBox="0 0 600 600">
+            <defs>
+              <linearGradient id="ringA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9" stop-opacity=".6"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></linearGradient>
+              <linearGradient id="ringB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79cff" stop-opacity=".5"/><stop offset="1" stop-color="#b79cff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="orbit-spin">
+              <ellipse class="ring ring-a" cx="300" cy="300" rx="272" ry="272"/>
+              <ellipse class="ring ring-b" cx="300" cy="300" rx="228" ry="228" stroke="url(#ringA)" stroke-dasharray="120 520"/>
+            </g>
+            <g class="orbit-spin reverse">
+              <ellipse class="ring ring-c" cx="300" cy="300" rx="190" ry="190"/>
+              <ellipse class="ring ring-d" cx="300" cy="300" rx="144" ry="144"/>
+              <ellipse class="ring" cx="300" cy="300" rx="252" ry="252" stroke="url(#ringB)" stroke-dasharray="80 620" transform="rotate(28 300 300)"/>
+            </g>
+            <g opacity=".55">
+              <circle cx="300" cy="28" r="1.6" fill="#9ff6ff"/><circle cx="572" cy="300" r="1.4" fill="#cbb6ff"/><circle cx="300" cy="572" r="1.3" fill="#ffc0dd"/><circle cx="28" cy="300" r="1.2" fill="#9ff6ff"/>
+            </g>
+          </svg>
+          <div class="core-orb"><b>FDE</b><small>2027</small></div>
+          <span class="sat s1"></span><span class="sat s2 violet"></span><span class="sat s3 pink"></span><span class="sat s4"></span>
+          <span class="orbit-label l1">模型能力</span>
+          <span class="orbit-label l2">场景匹配</span>
+          <span class="orbit-label l3">系统稳定</span>
+          <span class="orbit-label l4">组织采用</span>
+          <span class="orbit-label l5">资产沉淀</span>
+        </div>
+        <div class="orbit-caption">FDE VALUE · 五个因子，一个都不能为零</div>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AI 应用与流程自动化</span><i>·</i><span>数据运营与三方渠道</span><i>·</i><span>IT 运维与系统建设</span><i>·</i><span>FDE 机制与团队</span><i>·</i><span>线索吸附</span><i>·</i><span>FDE 工作台</span><i>·</i><span>GD-CRM 日报</span><i>·</i><span>RAG 知识库</span><i>·</i>
+          <span>AI 应用与流程自动化</span><i>·</i><span>数据运营与三方渠道</span><i>·</i><span>IT 运维与系统建设</span><i>·</i><span>FDE 机制与团队</span><i>·</i><span>线索吸附</span><i>·</i><span>FDE 工作台</span><i>·</i><span>GD-CRM 日报</span><i>·</i><span>RAG 知识库</span><i>·</i>
+        </div>
+      </div>
+      <div class="start-hint"><span class="keycap">→</span> 开始 · <span class="keycap">M</span> 打开非线性地图</div>
+    </div>
+  </section>
+
+  <!-- ============ 01 BASELINE ============ -->
+  <section class="scene" data-scene="1" data-name="2026 资产盘点">
+    <header class="scene-head">
+      <div class="kicker"><span>01</span> ASSET BASE · 2026</div>
+      <h2>先把 AI 做成<em>能干活</em>的东西</h2>
+      <p class="lead">过去一年，我在业务现场把六件事从想法跑成了可用资产——不是演示，是已经在用的工具、流程和方法。</p>
+    </header>
+
+    <div class="stat-strip" data-reveal>
+      <div class="stat"><b data-count="12">0</b><span>年 IT 从业</span></div>
+      <div class="stat"><b data-count="8">0</b><span>年医美行业</span></div>
+      <div class="stat"><b data-count="6">0</b><span>个代表项目</span></div>
+      <div class="stat"><b data-count="4">0</b><span>条工作线并行</span></div>
+      <div class="stat-note">不是「会用什么工具」，<br>而是「把哪段流程做成了结果」。</div>
+    </div>
+
+    <div class="project-grid">
+      <button class="pcard tilt" data-detail="lead" data-reveal data-delay="0">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-lead"/></svg></span><span class="tag live">在用</span></div>
+        <h3>线索吸附助手</h3>
+        <p>贴在微信旁边的线索采集桌面端</p>
+        <div class="chips"><span>5 字段识别</span><span>≈80% 录入时间节省</span></div>
+        <div class="pcard-foot"><span class="mono">DESKTOP · WECHAT</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+
+      <button class="pcard tilt" data-detail="workbench" data-reveal data-delay="1">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-grid"/></svg></span><span class="tag live">在用</span></div>
+        <h3>FDE 工作台</h3>
+        <p>科室 → 项目 → 记录 → 待办 → 周报</p>
+        <div class="chips"><span>单文件零依赖</span><span>144 项测试</span></div>
+        <div class="pcard-foot"><span class="mono">HTML · OFFLINE</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+
+      <button class="pcard tilt" data-detail="crm" data-reveal data-delay="2">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-chart"/></svg></span><span class="tag live">在用</span></div>
+        <h3>GD-CRM 三方营销日报</h3>
+        <p>每天 08:00 自动取数、对账、出报告</p>
+        <div class="chips"><span>8 步流水线</span><span>六阶分析</span></div>
+        <div class="pcard-foot"><span class="mono">PYTHON · INTERNAL</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+
+      <button class="pcard tilt" data-detail="wechat" data-reveal data-delay="3">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-chat"/></svg></span><span class="tag pilot">试点</span></div>
+        <h3>微信 AI 助手</h3>
+        <p>消息监控 + AI 分身 + 人工审核</p>
+        <div class="chips"><span>3 种角色</span><span>本地运行</span></div>
+        <div class="pcard-foot"><span class="mono">PYTHON · LOCAL</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+
+      <button class="pcard tilt" data-detail="content" data-reveal data-delay="4">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-spark"/></svg></span><span class="tag done">已跑通</span></div>
+        <h3>AI 内容生产流水线</h3>
+        <p>6 类部门 × 4 类场景的半自动内容工厂</p>
+        <div class="chips"><span>+50% 产出效率</span><span>-50% 单条成本</span></div>
+        <div class="pcard-foot"><span class="mono">CONTENT · SOP</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+
+      <button class="pcard tilt" data-detail="rag" data-reveal data-delay="5">
+        <div class="pcard-top"><span class="picon"><svg><use href="#i-db"/></svg></span><span class="tag proto">原型</span></div>
+        <h3>RAG 知识库 / 心屿</h3>
+        <p>知识问答、话术辅助与安全对话</p>
+        <div class="chips"><span>引用可溯源</span><span>安全分级</span></div>
+        <div class="pcard-foot"><span class="mono">RAG · AGENT</span><span class="more">看细节 <svg><use href="#i-arrow"/></svg></span></div>
+      </button>
+    </div>
+
+    <div class="scene-footline">
+      <p>真正的底座不是某个模型，而是「能被业务用起来」的工具链。</p>
+      <span class="source-note">数据来源：个人主页 / 项目 README / FDE 工作台 · 不含患者数据</span>
+    </div>
+  </section>
+
+  <!-- ============ 02 THESIS ============ -->
+  <section class="scene" data-scene="2" data-name="2027 判断">
+    <header class="scene-head">
+      <div class="kicker"><span>02</span> POINT OF VIEW · 2027</div>
+      <h2>三个判断，<em>一条主线</em></h2>
+      <p class="lead">2027 年，AI 的竞争不在模型参数，而在谁能把模型变成组织每天都能用的动作。</p>
+    </header>
+
+    <div class="thesis-grid">
+      <div class="judgement-list">
+        <article class="judge" data-reveal data-delay="0">
+          <span class="judge-no">01</span>
+          <div><h3>单点工具的红利会很快见顶</h3><p>一个工具只省一个动作；真正值钱的是把多个动作连成一段新流程。</p></div>
+        </article>
+        <article class="judge" data-reveal data-delay="1">
+          <span class="judge-no">02</span>
+          <div><h3>经验不沉淀，就会随人流失</h3><p>方法要变成 SOP、模板、工作台和知识库，而不是留在某个人脑子里。</p></div>
+        </article>
+        <article class="judge" data-reveal data-delay="2">
+          <span class="judge-no">03</span>
+          <div><h3>上线不是终点，使用才是</h3><p>验收从「做完没有」改成「用没用起来、结果有没有变」。</p></div>
+        </article>
+      </div>
+
+      <div class="formula-panel glass" data-reveal data-delay="1">
+        <div class="panel-kicker">FDE VALUE FORMULA · 参考《2026 中国 FDE 人才白皮书》</div>
+        <div class="formula-head"><b>FDE 价值</b><span>=</span></div>
+        <div class="factor-row">
+          <div class="factor"><b>模型能力</b><small>解决真实任务<br>效果可衡量</small></div><i>×</i>
+          <div class="factor"><b>场景匹配</b><small>高频、真实<br>边界清晰</small></div><i>×</i>
+          <div class="factor"><b>系统稳定</b><small>可靠、可回滚<br>可恢复</small></div><i>×</i>
+          <div class="factor"><b>组织采用</b><small>员工愿用<br>流程顺畅</small></div><i>×</i>
+          <div class="factor"><b>资产沉淀</b><small>模板、组件<br>知识可复用</small></div>
+        </div>
+        <div class="formula-warn"><span class="warn-dot"></span>任何一项为零，项目都难落地。</div>
+        <div class="formula-quote">模型决定上限 · 场景决定价值 · 系统决定能不能用<br>组织决定用不用 · 资产决定能不能复制</div>
+        <div class="formula-foot"><span>可量化</span><span>可复制</span><span>可持续</span><small>VALUE · QUANTIFIABLE × REPLICABLE × SUSTAINABLE</small></div>
+      </div>
+    </div>
+
+    <div class="mainline" data-reveal data-delay="2">
+      <span class="mainline-label">2027 主线</span>
+      <p>用 <b>FDE 方法</b>，把 AI 做成医院的一套「<b>日常生产力系统</b>」。</p>
+      <span class="mainline-en mono">FROM DEMOS TO DAILY WORK</span>
+    </div>
+  </section>
+
+  <!-- ============ 03 STRATEGY ============ -->
+  <section class="scene" data-scene="3" data-name="战略地图">
+    <header class="scene-head">
+      <div class="kicker"><span>03</span> STRATEGY MAP · 2027</div>
+      <h2>一核四线，<em>2027 作战地图</em></h2>
+      <p class="lead">一个 FDE 飞轮做内核，四条工作线同时推进：应用、数据、基座、机制。</p>
+    </header>
+
+    <div class="strategy-grid">
+      <div class="flywheel-wrap" data-reveal data-delay="0">
+        <div class="flywheel" id="flywheel">
+          <div class="fw-ring r1"></div><div class="fw-ring r2"></div><div class="fw-orbit"></div>
+          <div class="fw-core"><b>FDE</b><small>飞轮</small></div>
+          <div class="fw-node" style="--a:0deg"><span>现场诊断</span></div>
+          <div class="fw-node" style="--a:72deg"><span>场景立项</span></div>
+          <div class="fw-node" style="--a:144deg"><span>小步试点</span></div>
+          <div class="fw-node" style="--a:216deg"><span>量化验收</span></div>
+          <div class="fw-node" style="--a:288deg"><span>资产复制</span></div>
+        </div>
+        <div class="fw-caption">现场诊断 → 场景立项 → 小步试点 → 量化验收 → 资产复制</div>
+      </div>
+
+      <div class="front-grid" id="frontGrid">
+        <button class="front-card glass active" data-front="0" data-reveal data-delay="1">
+          <div class="fc-top"><span class="fc-no">01</span><span class="fc-tag">主引擎</span></div>
+          <h3>AI 应用与流程自动化</h3>
+          <p>把高频动作做成可用的工具与 Agent，让 AI 进入真实工作流。</p>
+          <div class="fc-chips"><span>线索吸附</span><span>RAG 知识库</span><span>微信 AI 助手</span><span>内容流水线</span></div>
+        </button>
+        <button class="front-card glass" data-front="1" data-reveal data-delay="2">
+          <div class="fc-top"><span class="fc-no">02</span><span class="fc-tag">增长</span></div>
+          <h3>数据运营与三方渠道</h3>
+          <p>把渠道数据变成经营判断，从「看数」走到「看原因、看动作」。</p>
+          <div class="fc-chips"><span>日报 → 周报 / 月报</span><span>渠道质量</span><span>线索转化</span></div>
+        </button>
+        <button class="front-card glass" data-front="2" data-reveal data-delay="3">
+          <div class="fc-top"><span class="fc-no">03</span><span class="fc-tag">基座</span></div>
+          <h3>IT 运维与系统建设</h3>
+          <p>稳定、安全、可恢复，是 AI 规模化之前必须先守住的地板。</p>
+          <div class="fc-chips"><span>ERP 深化</span><span>权限与备份</span><span>安全基线</span></div>
+        </button>
+        <button class="front-card glass" data-front="3" data-reveal data-delay="4">
+          <div class="fc-top"><span class="fc-no">04</span><span class="fc-tag">复制</span></div>
+          <h3>FDE 机制与团队</h3>
+          <p>让需求有入口、项目有台账、经验有沉淀，能力留在组织里。</p>
+          <div class="fc-chips"><span>工作台团队版</span><span>需求池</span><span>SOP / 培训</span></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="principle-bar" data-reveal data-delay="3">
+      <span class="p-label">一条原则</span>
+      <p>不追热点，只做<strong>能被验收</strong>的场景。</p>
+      <span class="p-right mono">SCENE → PILOT → PROOF → SCALE</span>
+    </div>
+  </section>
+
+  <!-- ============ 04 BATTLES ============ -->
+  <section class="scene" data-scene="4" data-name="三大战役">
+    <header class="scene-head">
+      <div class="kicker"><span>04</span> THREE BATTLES · 2027</div>
+      <h2>三大战役，<em>把六项资产串成三条业务链</em></h2>
+      <p class="lead">不是六个工具各自为战，而是三条从业务现场出发、能验收的完整链路。</p>
+    </header>
+
+    <div class="battle-layout">
+      <div class="battle-tabs" id="battleTabs" role="tablist" aria-label="三大战役"></div>
+      <div class="battle-panel glass" id="battlePanel" role="tabpanel"></div>
+    </div>
+
+    <div class="battle-foot">
+      <span class="mono">ONE ASSET → ONE FLOW → ONE RESULT</span>
+      <p>每条链路都回答三个问题：谁在用、省了什么、结果怎么证明。</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 ROADMAP ============ -->
+  <section class="scene" data-scene="5" data-name="作战节奏">
+    <header class="scene-head">
+      <div class="kicker"><span>05</span> ROADMAP · 2027</div>
+      <h2>四个季度，<em>三级推进</em></h2>
+      <p class="lead">先打地基，再跑样板，最后固化成资产。节奏比数量重要。</p>
+    </header>
+
+    <div class="roadmap" id="roadmap" data-reveal></div>
+    <div class="rm-detail" id="rmDetail"><span class="rm-hint">点击任意格子，查看交付物与验收信号</span></div>
+
+    <div class="gate-strip" data-reveal data-delay="2">
+      <div class="gate"><b>G1 · Q2 末</b><span>2 个可验收样板场景</span></div>
+      <div class="gate"><b>G2 · Q3 末</b><span>1 套可复制 SOP</span></div>
+      <div class="gate"><b>G3 · Q4 末</b><span>1 份 2028 规划 + 案例集</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 06 METRICS ============ -->
+  <section class="scene" data-scene="6" data-name="度量体系">
+    <header class="scene-head">
+      <div class="kicker"><span>06</span> MEASUREMENT · 2027</div>
+      <h2>只测<em>能改变行为</em>的东西</h2>
+      <p class="lead">没有基线就不定目标；没有数据源就不写指标。目标值将在 Q1 基线测量后锁定。</p>
+    </header>
+
+    <div class="metrics-grid">
+      <div class="metric-col">
+        <div class="metric" data-metric="0" data-reveal data-delay="0">
+          <div class="metric-inner">
+            <div class="metric-face front">
+              <span class="metric-no">01</span>
+              <h3>业务结果</h3>
+              <p>线索录入时长 · 客服平均应答 · 内容单条成本 · 渠道转化率</p>
+              <p class="metric-why">为什么测：领导只看结果，不看上线数量。</p>
+              <div class="metric-base"><span>2026 基线</span><b>待测</b><span>2027 目标</span><b class="pending">待定</b></div>
+            </div>
+            <div class="metric-face back">
+              <h4>口径与数据源</h4>
+              <p>线索吸附日志 / GD-CRM 报表 / 内容平台后台。按场景立项时写明计算公式与样本口径。</p>
+            </div>
+          </div>
+        </div>
+        <div class="metric" data-metric="1" data-reveal data-delay="1">
+          <div class="metric-inner">
+            <div class="metric-face front">
+              <span class="metric-no">02</span>
+              <h3>使用深度</h3>
+              <p>周活跃使用人数 · 高频场景使用率 · 人均使用次数</p>
+              <p class="metric-why">为什么测：没人用的工具，等于没交付。</p>
+              <div class="metric-base"><span>2026 基线</span><b>待测</b><span>2027 目标</span><b class="pending">待定</b></div>
+            </div>
+            <div class="metric-face back">
+              <h4>口径与数据源</h4>
+              <p>工具登录/操作日志、FDE 工作台访问记录。区分「试用一次」与「每周在用」。</p>
+            </div>
+          </div>
+        </div>
+        <div class="metric" data-metric="2" data-reveal data-delay="2">
+          <div class="metric-inner">
+            <div class="metric-face front">
+              <span class="metric-no">03</span>
+              <h3>交付效率</h3>
+              <p>需求到上线周期 · 一次验收通过率 · 可复用资产数</p>
+              <p class="metric-why">为什么测：快不快，决定业务愿不愿意继续提需求。</p>
+              <div class="metric-base"><span>2026 基线</span><b>待测</b><span>2027 目标</span><b class="pending">待定</b></div>
+            </div>
+            <div class="metric-face back">
+              <h4>口径与数据源</h4>
+              <p>FDE 工作台项目台账：立项日期、验收日期、验收结论、复用次数。</p>
+            </div>
+          </div>
+        </div>
+        <div class="metric" data-metric="3" data-reveal data-delay="3">
+          <div class="metric-inner">
+            <div class="metric-face front">
+              <span class="metric-no">04</span>
+              <h3>风险底线</h3>
+              <p>合规事故 0 · 数据泄露 0 · 关键系统可用率</p>
+              <p class="metric-why">为什么测：一次事故，足以让所有 AI 项目停摆。</p>
+              <div class="metric-base"><span>2026 基线</span><b>待测</b><span>2027 目标</span><b class="pending">待定</b></div>
+            </div>
+            <div class="metric-face back">
+              <h4>口径与数据源</h4>
+              <p>审计记录、运维监控、合规复核记录。风险指标只做减法，不做美化。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc glass" data-reveal data-delay="2">
+        <div class="panel-kicker">TARGET CALCULATOR · 示例参数</div>
+        <div class="calc-head">
+          <div>
+            <div class="calc-label">年度可释放工时</div>
+            <div class="calc-big"><b id="savedHours">1,440</b><span>小时</span></div>
+            <div class="calc-sub">≈ <b id="savedDays">180</b> 个工作日 · 按 8 小时/天</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 140 140"><circle class="gauge-bg" cx="70" cy="70" r="56"/><circle class="gauge-fg" id="gaugeFg" cx="70" cy="70" r="56"/></svg>
+            <span id="gaugePct">9%</span>
+          </div>
+        </div>
+        <div class="sliders">
+          <label class="slider-row"><span>样板科室数</span><input id="sDept" type="range" min="2" max="12" step="1" value="6"><b id="vDept">6</b></label>
+          <label class="slider-row"><span>每科室场景数</span><input id="sScene" type="range" min="1" max="4" step="1" value="2"><b id="vScene">2</b></label>
+          <label class="slider-row"><span>每场景每周节省</span><input id="sHour" type="range" min="1" max="8" step="1" value="3"><b id="vHour">3h</b></label>
+        </div>
+        <div class="calc-formula">科室数 × 场景数 × 每周节省工时 × 40 周 = 年度可释放工时</div>
+        <div class="calc-note"><span class="warn-dot"></span>示例参数，仅用于讨论；正式目标在 Q1 基线测量后锁定，不把测算当承诺。</div>
+      </div>
+    </div>
+
+    <div class="metric-footline">
+      <span>四层指标：业务结果 / 使用深度 / 交付效率 / 风险底线</span>
+      <span class="source-note">所有目标值待 2026 基线补齐后确认</span>
+    </div>
+  </section>
+
+  <!-- ============ 07 RISK ============ -->
+  <section class="scene" data-scene="7" data-name="风险合规">
+    <header class="scene-head">
+      <div class="kicker"><span>07</span> RISK &amp; GOVERNANCE · 2027</div>
+      <h2>先想清楚<em>什么不能做</em></h2>
+      <p class="lead">医院场景的 AI，不是「能不能做」，而是「出了事谁负责、怎么止住」。</p>
+    </header>
+
+    <div class="risk-grid">
+      <div class="risk-left" data-reveal>
+        <div class="risk-matrix" id="riskMatrix">
+          <div class="axis axis-x">发生概率 →</div>
+          <div class="axis axis-y">影响程度 →</div>
+          <div class="quad q1">高风险区</div><div class="quad q2">重点监控</div><div class="quad q3">常规管理</div><div class="quad q4">低风险区</div>
+        </div>
+        <div class="risk-legend"><span><i class="rdot high"></i>高影响</span><span><i class="rdot mid"></i>中影响</span><span>点击圆点查看应对</span></div>
+      </div>
+
+      <div class="risk-right">
+        <div class="risk-detail glass" id="riskDetail" data-reveal data-delay="1"></div>
+        <div class="defense" data-reveal data-delay="2">
+          <div class="defense-title">三道防线</div>
+          <div class="defense-row"><span class="d-no">01</span><div><b>输入脱敏</b><p>患者姓名、手机、病历号、面部照片不进外部模型；只用医院批准的工具。</p></div></div>
+          <div class="defense-row"><span class="d-no">02</span><div><b>过程复核</b><p>AI 只出草稿；医生和医务合规审核后才能对外；关键动作由人按下。</p></div></div>
+          <div class="defense-row"><span class="d-no">03</span><div><b>输出留痕</b><p>提示词版本、模型、审核人、修改记录可追溯；可回滚、可停止。</p></div></div>
+        </div>
+        <div class="resource-bar" data-reveal data-delay="3">
+          <span class="res-label">资源假设（待确认）</span>
+          <span>业务联络人 · 每样板科室 1 名</span><span>合规复核人 · 1 名</span><span>开发时间 · 每周固定 1 天</span><span>模型 / 软件预算 · 按场景立项</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="redlines" data-reveal data-delay="3">
+      <span class="redline-label">四不</span>
+      <span>不自动发送</span><span>不自动保存</span><span>不读患者原始数据</span><span>不替代医生判断</span>
+    </div>
+  </section>
+
+  <!-- ============ 08 CLOSING ============ -->
+  <section class="scene scene-closing" data-scene="8" data-name="收尾">
+    <div class="closing-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="closing-body">
+      <div class="kicker" data-reveal><span>08</span> COMMITMENT · 2027</div>
+      <h2 class="closing-title" data-reveal data-delay="1">2027，让 AI<br><em>从演示走进日常</em></h2>
+      <p class="closing-lead" data-reveal data-delay="2">一个人做工具，一群人用工具，最后让组织拥有自己的能力。</p>
+
+      <div class="commit-grid" data-reveal data-delay="3">
+        <div class="commit"><span class="c-no">01</span><b>每个季度至少交付 1 个可验收场景</b><p>不求多，求真的有人用、真的有结果。</p></div>
+        <div class="commit"><span class="c-no">02</span><b>每个场景留下 SOP、模板和培训记录</b><p>人走了，方法还在；换科室，能直接复制。</p></div>
+        <div class="commit"><span class="c-no">03</span><b>所有 AI 输出可追溯、可复核、可停止</b><p>判断权永远在人手里，合规底线不打折。</p></div>
+      </div>
+
+      <div class="support-row" data-reveal data-delay="4">
+        <span class="support-label">需要支持</span>
+        <span>业务联络人</span><span>合规复核</span><span>试点授权</span>
+      </div>
+
+      <div class="demo-row" data-reveal data-delay="5">
+        <a class="demo-card" href="https://jerry-tang95.github.io/fde-workbench/" target="_blank" rel="noopener">
+          <span class="demo-ico"><svg><use href="#i-grid"/></svg></span>
+          <div><b>FDE 工作台</b><small>科室 → 项目 → 周报</small></div>
+          <svg class="demo-arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="demo-card" href="https://jerry-tang95.github.io/wechat-lead-adsorb-site/" target="_blank" rel="noopener">
+          <span class="demo-ico"><svg><use href="#i-lead"/></svg></span>
+          <div><b>线索吸附助手</b><small>微信线索 · 一键入 CRM</small></div>
+          <svg class="demo-arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="demo-card" href="https://github.com/Jerry-Tang95" target="_blank" rel="noopener">
+          <span class="demo-ico"><svg><use href="#i-link"/></svg></span>
+          <div><b>GitHub</b><small>github.com/Jerry-Tang95</small></div>
+          <svg class="demo-arrow"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="closing-quote" data-reveal data-delay="6">把机械动作交给 AI，把判断权留给人。<span class="mono">THANK YOU · 2027</span></div>
+    </div>
+  </section>
+
+  <!-- ============ HUD ============ -->
+  <div class="hud hud-top">
+    <div class="hud-brand"><span class="hud-dot"></span><span>TANG JUNLIANG</span><i></i><span class="hud-sub">2027 ANNUAL PLAN</span></div>
+    <div class="hud-actions">
+      <button class="hud-btn" id="btnMap" aria-label="打开非线性地图"><svg><use href="#i-map"/></svg><span>总览</span><kbd>M</kbd></button>
+      <button class="hud-btn" id="btnNotes" aria-label="显示讲解提示"><svg><use href="#i-note"/></svg><span>讲解</span><kbd>N</kbd></button>
+      <button class="hud-btn" id="btnFull" aria-label="全屏"><svg><use href="#i-full"/></svg><span>全屏</span><kbd>F</kbd></button>
+    </div>
+  </div>
+
+  <div class="hud hud-bottom">
+    <div class="chapter"><span id="chapterNo" class="mono">00 / 08</span><b id="chapterName">封面</b></div>
+    <div class="progress" id="progress" aria-label="章节进度"></div>
+    <button class="next-btn" id="btnNext" aria-label="下一页"><span>下一页</span><svg><use href="#i-arrow"/></svg></button>
+  </div>
+
+  <!-- ============ MAP OVERLAY ============ -->
+  <div class="map-overlay" id="mapOverlay" aria-hidden="true">
+    <div class="map-head">
+      <div><div class="kicker"><span>MAP</span> NON-LINEAR NAVIGATION</div><h3>非线性导航 · 想去哪一章，直接点</h3></div>
+      <button class="map-close" id="mapClose" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="map-canvas" id="mapCanvas"><svg class="map-lines" id="mapLines" viewBox="0 0 1600 760" preserveAspectRatio="none"></svg></div>
+    <div class="map-foot"><span>按 <kbd>M</kbd> 随时打开 / 关闭地图</span><span>叙事可以线性，思考不必线性。</span></div>
+  </div>
+
+  <!-- ============ DETAIL DRAWER ============ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="panel-kicker" id="drawerKicker">PROJECT DETAIL</div>
+      <button class="drawer-close" id="drawerClose" aria-label="关闭详情"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ============ NOTES ============ -->
+  <aside class="notes-panel" id="notesPanel" aria-hidden="true">
+    <div class="notes-head"><span>讲解提示 · <b id="notesScene">封面</b></span><button id="notesClose"><svg><use href="#i-close"/></svg></button></div>
+    <div class="notes-body" id="notesBody"></div>
+    <div class="notes-time" id="notesTime">建议 0:30</div>
+  </aside>
+
+  <div class="warp" id="warp" aria-hidden="true"></div>
+</div>
+</div>
+
+<script>
+{{JS}}
+</script>
+</body>
+</html>
